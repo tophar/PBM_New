@@ -1,0 +1,6 @@
+{
+  "name": "Personal Build Manager (PBM)",
+  "description": "Construction project management and business intelligence platform from DPAnalytics Solutions LLC. Track budgets, schedules, materials, automated reporting, and portfolio performance in one place.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

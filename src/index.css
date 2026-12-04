@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pbm-blue: #246CC3;
+  --color-pbm-blue-hover: #1D5AA3;
+  --color-pbm-navy: #153D6F;
+  --color-pbm-navy-deep: #0F2744;
+  --color-pbm-alabaster: #FAF9F6;
+  --color-pbm-stone: #F3F1EC;
+  --color-pbm-limestone: #E6E2D8;
+  --color-pbm-limestone-strong: #DDD8CC;
+  --color-pbm-ink: #111827;
+  --color-pbm-muted: #4B5563;
+  --color-pbm-black: #000000;
+  --color-pbm-surface: #F3F1EC;
+  --color-pbm-border: #E6E2D8;
+
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: #111827;
+    background-color: #FAF9F6;
+    scrollbar-width: thin;
+    scrollbar-color: #D4CFC3 transparent;
+  }
+
+  body {
+    background-color: #FAF9F6;
+    color: #111827;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  h1, h2 {
+    letter-spacing: -0.03em;
+  }
+
+  h3 {
+    letter-spacing: -0.018em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+
+  input, textarea, select {
+    caret-color: #246CC3;
+  }
+
+  ::selection {
+    background-color: rgba(36, 108, 195, 0.16);
+    color: #0F2744;
+  }
+
+  :focus-visible {
+    outline: 2px solid #246CC3;
+    outline-offset: 2px;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #D4CFC3;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #B7B0A1;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+ * Architectural Editorial Header & Elevation Helpers
+ * ========================================================================== */
+
+.pbm-header-glass {
+  background-color: rgba(250, 249, 246, 0.85);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pbm-header-scrolled {
+  background-color: rgba(250, 249, 246, 0.94);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  backdrop-filter: blur(16px) saturate(135%);
+  box-shadow: 0 10px 30px -20px rgba(15, 39, 68, 0.14);
+}
+
+.pbm-editorial-shadow {
+  box-shadow: 0 20px 50px -20px rgba(15, 39, 68, 0.12);
+}
+
+.gpu-layer {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* ============================================================================
+ * Seamless Left-to-Right Marquee (Trusted By Logo Strip)
+ * ========================================================================== */
+
+@keyframes pbm-marquee-ltr {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.pbm-marquee-viewport {
+  overflow: hidden;
+}
+
+.pbm-marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: pbm-marquee-ltr 34s linear infinite;
+  will-change: transform;
+}
+
+.pbm-marquee-viewport:hover .pbm-marquee-track,
+.pbm-marquee-viewport:focus-within .pbm-marquee-track {
+  animation-play-state: paused;
+}
+
+.pbm-marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 9%,
+    black 91%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 9%,
+    black 91%,
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .pbm-marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+}
