@@ -61,8 +61,8 @@ export function CompanyPage() {
                   </p>
                   <p className="text-sm sm:text-base text-[#4B5563] leading-relaxed max-w-[60ch]">
                     Our product direction is informed by direct residential and multi-unit
-                    construction management experience—including Arinze Charles Chidolue’s completed
-                    construction portfolio spanning 37 units across 12 developments—alongside
+                    construction management experience, including Arinze Charles Chidolue’s completed
+                    construction portfolio spanning 37 units across 12 developments, alongside
                     DPAnalytics Solutions LLC’s structured onboarding and departmental training
                     delivery.
                   </p>

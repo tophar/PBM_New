@@ -86,7 +86,7 @@ export function ResourcesHubPage() {
               Guides, comparisons, and briefings for construction teams.
             </h1>
             <p className="text-base sm:text-lg text-[#4B5563] leading-relaxed max-w-[65ch]">
-              Grouped by what you need next—whether you are comparing PBM against spreadsheets,
+              Grouped by what you need next, whether you are comparing PBM against spreadsheets,
               joining a live product walkthrough, or accessing subscriber support.
             </p>
           </ElevationReveal>
@@ -166,7 +166,7 @@ export function ComparisonPage() {
                 PBM vs. Spreadsheets
               </h1>
               <p className="text-base sm:text-lg text-[#4B5563] leading-relaxed max-w-[65ch]">
-                Spreadsheets work for a single static budget table—until multiple active builds,
+                Spreadsheets work for a single static budget table, until multiple active builds,
                 subcontractor handoffs, and material deliveries drift out of sync. Compare five
                 daily construction workflows side by side.
               </p>

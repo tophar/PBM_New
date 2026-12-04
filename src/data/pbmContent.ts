@@ -171,7 +171,7 @@ export const MODULES: ModuleItem[] = [
     workflowTitle: 'From project setup to milestone progress',
     workflowSteps: [
       'Create the project record with build scope, baseline dates, and assigned project manager.',
-      'Organize construction into clear phases—from site prep and structural framing through MEP rough-in and final finishes.',
+      'Organize construction into clear phases, from site prep and structural framing through MEP rough-in and final finishes.',
       'Track milestone completion percentages as site teams update progress from office or field.',
       'Surface phase-level progress directly into Automated Reporting and Portfolio Business Intelligence.',
     ],
@@ -213,7 +213,7 @@ export const MODULES: ModuleItem[] = [
     workflowTitle: 'Tracing a late task from milestone to owner',
     workflowSteps: [
       'Open the project schedule or portfolio exception queue to filter tasks past their due date.',
-      'Inspect the affected milestone—such as MEP rough-in inspection or glazing sign-off—and view the exact days overdue.',
+      'Inspect the affected milestone, such as MEP rough-in inspection or glazing sign-off, and view the exact days overdue.',
       'Identify the responsible site owner or subcontractor coordinator directly on the task row.',
       'Follow up with clear context before a localized task slip delays the critical path.',
     ],
@@ -251,7 +251,7 @@ export const MODULES: ModuleItem[] = [
     buyerProblem:
       'Crews lose full workdays when essential framing lumber, structural fasteners, or finish materials run out unexpectedly because stock counts live on clipboards.',
     outcome:
-      'Track item records, site allocations, and stock movements—and receive scheduled low-stock alert emails scoped strictly to the materials assigned to each owner.',
+      'Track item records, site allocations, and stock movements, and receive scheduled low-stock alert emails scoped strictly to the materials assigned to each owner.',
     workflowTitle: 'From stock threshold breach to scheduled owner email',
     workflowSteps: [
       'Define reorder thresholds and assign an accountable material owner for each tracked SKU.',
@@ -298,7 +298,7 @@ export const MODULES: ModuleItem[] = [
     workflowSteps: [
       'Review budget-versus-expenditure totals across active builds to identify projects drifting over baseline.',
       'Select a flagged project to view spend broken down by cost category or BOQ alignment.',
-      'Open the specific over-budget line item—such as structural steel fabrication or millwork—to inspect recorded expenses and notes.',
+      'Open the specific over-budget line item, such as structural steel fabrication or millwork, to inspect recorded expenses and notes.',
       'Coordinate with quantity surveyors, finance, and site managers while corrective options remain open.',
     ],
     capabilities: [
@@ -333,7 +333,7 @@ export const MODULES: ModuleItem[] = [
     workLabel: 'Generate consistent progress, spend, and inventory updates',
     headline: 'Spend less time assembling project updates.',
     buyerProblem:
-      'Project managers spend Friday afternoons copying numbers from five spreadsheets into status decks—and stakeholders still question whether the figures are current.',
+      'Project managers spend Friday afternoons copying numbers from five spreadsheets into status decks, and stakeholders still question whether the figures are current.',
     outcome:
       'Produce consistent progress, expenditure, schedule, and inventory summaries directly from live PBM project data on your confirmed reporting cadence.',
     workflowTitle: 'Delivering structured project summaries without manual assembly',
@@ -377,10 +377,10 @@ export const MODULES: ModuleItem[] = [
     buyerProblem:
       'Developers and principals running multiple concurrent builds lack a single, trustworthy view showing where budgets are drifting, milestones are slipping, or stock needs intervention.',
     outcome:
-      'Open embedded portfolio dashboards directly inside PBM—with no separate Power BI sign-in required and access scoped strictly to your organization.',
+      'Open embedded portfolio dashboards directly inside PBM, with no separate Power BI sign-in required and access scoped strictly to your organization.',
     workflowTitle: 'Moving from portfolio overview to project-level action',
     workflowSteps: [
-      'Sign in to PBM and open the embedded Business Intelligence dashboard—no separate analytics credentials needed.',
+      'Sign in to PBM and open the embedded Business Intelligence dashboard, with no separate analytics credentials needed.',
       'Scan consolidated portfolio KPIs: total budget vs. actual spend, milestone trends, overdue task counts, and low-stock alerts.',
       'Click any project showing spend drift or overdue work to drill straight into its cost or milestone detail.',
       'Brief owners and executives using organization-scoped dashboards backed by refreshed operational records.',
@@ -833,7 +833,7 @@ export const PROJECT_CASE_STUDIES: ProjectCaseStudy[] = [
     stories: '',
     heroObjectPosition: '50% 40%',
     projectManager: 'Periwinkle Empire Delivery Team',
-    portfolioCredit: 'Periwinkle Empire — Victoria Island residential development',
+    portfolioCredit: 'Periwinkle Empire · Victoria Island residential development',
     summary:
       'A twin-tower contemporary residential development in Victoria Island featuring sculptural angled balconies, elevated podium amenities, and 1-, 2-, and 3-bedroom luxury condominiums.',
     buildContext:
@@ -873,7 +873,7 @@ export const PROJECT_CASE_STUDIES: ProjectCaseStudy[] = [
       whoActed:
         'Delivery leads and quantity surveyors drill from portfolio dashboards into tower-level BOQ cost lines, follow up with assigned task owners on overdue deliverables, and act on scheduled low-stock email alerts.',
       whatHappenedNext:
-        'Expenditure variance, trade handoffs, and material reorders stay visible across both towers in real time—giving leadership consistent executive reporting throughout ongoing construction.',
+        'Expenditure variance, trade handoffs, and material reorders stay visible across both towers in real time, giving leadership consistent executive reporting throughout ongoing construction.',
     },
     linkedModuleSlugs: [
       'project-management',
@@ -915,7 +915,7 @@ export const IMPLEMENTATION_ROADMAP: RoadmapStep[] = [
     days: 'Days 6–12',
     title: 'Validation & Six-Module Configuration',
     summary:
-      'Validate project data structures and configure all six PBM modules—including scheduled inventory alert thresholds and embedded analytics views.',
+      'Validate project data structures and configure all six PBM modules, including scheduled inventory alert thresholds and embedded analytics views.',
     deliverables: [
       'Cleaned project records, phases, milestones, and cost categories',
       'Configuration of all six connected PBM modules',

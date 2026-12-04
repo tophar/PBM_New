@@ -151,8 +151,8 @@ export function ProjectsIndexPage() {
                 <p className="text-sm sm:text-base text-[#4B5563] leading-relaxed max-w-[60ch]">
                   Alongside our featured custom home and multi-tower residential engagements,
                   Personal Build Manager reflects years of field execution across Arinze Charles
-                  Chidolue’s completed construction portfolio—encompassing 37 units delivered across
-                  12 residential developments—and enterprise implementation engagements managed by
+                  Chidolue’s completed construction portfolio, encompassing 37 units delivered across
+                  12 residential developments, and enterprise implementation engagements managed by
                   DPAnalytics Solutions LLC.
                 </p>
               </div>
@@ -393,7 +393,7 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
                 Inside and around {project.title}
               </h2>
               <p className="text-sm sm:text-base text-[#4B5563] leading-relaxed">
-                Explore {chronologicalGallery.length} architectural views of {project.title}—
+                Explore {chronologicalGallery.length} architectural views of {project.title}:{' '}
                 {stageNamesSummary}.
               </p>
             </div>

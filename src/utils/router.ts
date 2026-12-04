@@ -58,7 +58,7 @@ export function resolveRoute(rawPath: string): RouteMeta {
     return {
       canonicalPath,
       redirectedFrom,
-      title: 'Personal Build Manager (PBM) — Construction Project Management & Business Intelligence',
+      title: 'Personal Build Manager (PBM) | Construction Project Management & Business Intelligence',
       description:
         'See where spending is drifting from budget, which tasks are overdue, and what materials are running low across your construction projects.',
       breadcrumbs: [],
@@ -69,7 +69,7 @@ export function resolveRoute(rawPath: string): RouteMeta {
     return {
       canonicalPath,
       redirectedFrom,
-      title: 'Platform Overview — Personal Build Manager (PBM)',
+      title: 'Platform Overview | Personal Build Manager (PBM)',
       description:
         'One view of project execution, costs, materials, and performance across six connected construction modules.',
       breadcrumbs: [
@@ -83,7 +83,7 @@ export function resolveRoute(rawPath: string): RouteMeta {
     return {
       canonicalPath,
       redirectedFrom,
-      title: 'Interactive Product Tour — Personal Build Manager (PBM)',
+      title: 'Interactive Product Tour | Personal Build Manager (PBM)',
       description:
         'Walk through the portfolio dashboard, investigate a budget variance, locate an overdue task owner, and review a scheduled low-stock alert.',
       breadcrumbs: [
@@ -101,7 +101,7 @@ export function resolveRoute(rawPath: string): RouteMeta {
       return {
         canonicalPath,
         redirectedFrom,
-        title: `${moduleTitle} — Personal Build Manager (PBM)`,
+        title: `${moduleTitle} | Personal Build Manager (PBM)`,
         description: `Explore how PBM ${moduleTitle} gives developers, contractors, and site teams timely visibility and control.`,
         breadcrumbs: [
           { label: 'Home', path: '/' },
@@ -116,7 +116,7 @@ export function resolveRoute(rawPath: string): RouteMeta {
     return {
       canonicalPath,
       redirectedFrom,
-      title: 'Who We Serve — Personal Build Manager (PBM)',
+      title: 'Who We Serve | Personal Build Manager (PBM)',
       description:
         'How real estate developers, general contractors, and custom builders use PBM to control budgets, schedules, and materials.',
       breadcrumbs: [
@@ -130,7 +130,7 @@ export function resolveRoute(rawPath: string): RouteMeta {
     return {
       canonicalPath,
       redirectedFrom,
-      title: 'Projects — Personal Build Manager (PBM)',
+      title: 'Projects | Personal Build Manager (PBM)',
       description:
         'Real residential and development builds managed with construction project oversight and disciplined execution.',
       breadcrumbs: [
@@ -147,7 +147,7 @@ export function resolveRoute(rawPath: string): RouteMeta {
       return {
         canonicalPath,
         redirectedFrom,
-        title: `${projectTitle} — Projects — Personal Build Manager (PBM)`,
+        title: `${projectTitle} | Projects | Personal Build Manager (PBM)`,
         description: `Project overview, construction milestones, and PBM workflow insights for ${projectTitle}.`,
         breadcrumbs: [
           { label: 'Home', path: '/' },
@@ -162,7 +162,7 @@ export function resolveRoute(rawPath: string): RouteMeta {
     return {
       canonicalPath: '/implementation',
       redirectedFrom: canonicalPath === '/implementation/experience' ? canonicalPath : redirectedFrom,
-      title: 'Implementation & 21-Day Executive Proof of Concept — PBM',
+      title: 'Implementation & 21-Day Executive Proof of Concept | PBM',
       description:
         'Structured onboarding from discovery and data collection through six-module configuration, departmental training, and Executive Proof of Concept.',
       breadcrumbs: [
@@ -176,7 +176,7 @@ export function resolveRoute(rawPath: string): RouteMeta {
     return {
       canonicalPath,
       redirectedFrom,
-      title: 'Resources — Personal Build Manager (PBM)',
+      title: 'Resources | Personal Build Manager (PBM)',
       description:
         'Workflow comparisons, webinars, and user assistance for construction teams evaluating or operating PBM.',
       breadcrumbs: [
@@ -190,7 +190,7 @@ export function resolveRoute(rawPath: string): RouteMeta {
     return {
       canonicalPath,
       redirectedFrom,
-      title: 'PBM vs. Spreadsheets — Personal Build Manager (PBM)',
+      title: 'PBM vs. Spreadsheets | Personal Build Manager (PBM)',
       description:
         'Compare how construction teams track portfolio status, investigate budget variances, and alert material owners in PBM versus disconnected spreadsheets.',
       breadcrumbs: [
@@ -205,7 +205,7 @@ export function resolveRoute(rawPath: string): RouteMeta {
     return {
       canonicalPath,
       redirectedFrom,
-      title: 'Webinars & Events — Personal Build Manager (PBM)',
+      title: 'Webinars & Events | Personal Build Manager (PBM)',
       description:
         'Register for upcoming live construction analytics briefings or watch on-demand PBM workflow recordings.',
       breadcrumbs: [
@@ -220,7 +220,7 @@ export function resolveRoute(rawPath: string): RouteMeta {
     return {
       canonicalPath,
       redirectedFrom,
-      title: 'Company — Personal Build Manager & DPAnalytics Solutions LLC',
+      title: 'Company | Personal Build Manager & DPAnalytics Solutions LLC',
       description:
         'Learn about DPAnalytics Solutions LLC, the construction and analytics leadership behind Personal Build Manager.',
       breadcrumbs: [
@@ -234,7 +234,7 @@ export function resolveRoute(rawPath: string): RouteMeta {
     return {
       canonicalPath,
       redirectedFrom,
-      title: 'Contact — Personal Build Manager (PBM)',
+      title: 'Contact | Personal Build Manager (PBM)',
       description:
         'Connect with DPAnalytics Solutions LLC for sales discovery, partnership enquiries, or existing-user support routing.',
       breadcrumbs: [
@@ -249,7 +249,7 @@ export function resolveRoute(rawPath: string): RouteMeta {
     return {
       canonicalPath,
       redirectedFrom,
-      title: 'Support — Personal Build Manager (PBM)',
+      title: 'Support | Personal Build Manager (PBM)',
       description:
         'Existing-user assistance, onboarding resources, and direct sign-in access for PBM subscribers.',
       breadcrumbs: [
@@ -263,7 +263,7 @@ export function resolveRoute(rawPath: string): RouteMeta {
     return {
       canonicalPath,
       redirectedFrom,
-      title: 'Book a Demo — Personal Build Manager (PBM)',
+      title: 'Book a Demo | Personal Build Manager (PBM)',
       description:
         'Schedule a live walkthrough of Personal Build Manager tailored to your construction portfolio, schedules, budgets, and materials.',
       breadcrumbs: [
@@ -277,7 +277,7 @@ export function resolveRoute(rawPath: string): RouteMeta {
     return {
       canonicalPath,
       redirectedFrom,
-      title: 'Privacy Policy — Personal Build Manager (PBM)',
+      title: 'Privacy Policy | Personal Build Manager (PBM)',
       description: 'How DPAnalytics Solutions LLC collects, protects, and governs Personal Build Manager data.',
       breadcrumbs: [
         { label: 'Home', path: '/' },
@@ -290,7 +290,7 @@ export function resolveRoute(rawPath: string): RouteMeta {
     return {
       canonicalPath,
       redirectedFrom,
-      title: 'Terms of Use — Personal Build Manager (PBM)',
+      title: 'Terms of Use | Personal Build Manager (PBM)',
       description: 'Website and service terms for Personal Build Manager and DPAnalytics Solutions LLC.',
       breadcrumbs: [
         { label: 'Home', path: '/' },
@@ -303,7 +303,7 @@ export function resolveRoute(rawPath: string): RouteMeta {
     return {
       canonicalPath,
       redirectedFrom,
-      title: 'Careers — DPAnalytics Solutions LLC',
+      title: 'Careers | DPAnalytics Solutions LLC',
       description: 'Explore opportunities with the team building Personal Build Manager.',
       breadcrumbs: [
         { label: 'Home', path: '/' },
@@ -316,7 +316,7 @@ export function resolveRoute(rawPath: string): RouteMeta {
   return {
     canonicalPath: '/404',
     redirectedFrom,
-    title: 'Page Not Found — Personal Build Manager (PBM)',
+    title: 'Page Not Found | Personal Build Manager (PBM)',
     description: 'The requested page could not be found.',
     breadcrumbs: [{ label: 'Home', path: '/' }],
   };

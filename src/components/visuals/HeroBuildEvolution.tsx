@@ -260,7 +260,7 @@ export function HeroBuildEvolution() {
         0
       );
 
-      // Floating PBM Product Vignettes — 3 distinct scroll-linked depth speeds
+      // Floating PBM Product Vignettes: 3 distinct scroll-linked depth speeds
       // 1. Structural Steel Cost Drift: leads at Framing, glides smoothly upward
       tl.add(
         '.hero-vignette-budget',

@@ -272,7 +272,7 @@ export function HomePage() {
   ];
 
   // ---------------------------------------------------------------------------
-  // Section 4: Platform Six Modules — Hairline Editorial List
+  // Section 4: Platform Six Modules - Hairline Editorial List
   // ---------------------------------------------------------------------------
   const moduleShowcaseItems: StickyScrollItem[] = useMemo(
     () =>
@@ -332,7 +332,7 @@ export function HomePage() {
             <div className="mt-8 sm:mt-10 flex flex-col lg:flex-row lg:items-end justify-between gap-7 lg:gap-12">
               <p className="text-base sm:text-lg text-[#4B5563] leading-relaxed max-w-[50ch]">
                 See where spending is drifting from budget, which tasks are overdue, and what
-                materials are running low—brought into one place while there’s time to act.
+                materials are running low, all in one place while there’s time to act.
               </p>
 
               <div className="flex flex-wrap items-center gap-3.5 shrink-0">
@@ -355,11 +355,6 @@ export function HomePage() {
                 </Link>
               </div>
             </div>
-
-            <p className="mt-7 text-xs text-[#6B7280] leading-relaxed">
-              Built for real estate developers, general contractors, and custom builders —
-              delivered and supported by DPAnalytics Solutions LLC.
-            </p>
           </motion.div>
 
           {/* Anime.js Scroll-Scrubbed Construction Evolution Stage */}
@@ -367,7 +362,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Trusted By — Seamless Left-to-Right Editorial Client Logo Strip */}
+      {/* Trusted By: Seamless Left-to-Right Editorial Client Logo Strip */}
       <TrustedByStrip />
 
       {/* =================================================================== */}
@@ -503,7 +498,7 @@ export function HomePage() {
       </section>
 
       {/* =================================================================== */}
-      {/* 3. Projects Constructed Using PBM — Pinned Horizontal Scroll        */}
+      {/* 3. Projects Constructed Using PBM: Pinned Horizontal Scroll         */}
       {/* Note: Zero overflow-hidden ancestors so lg:sticky works cleanly     */}
       {/* =================================================================== */}
       <section
@@ -647,7 +642,7 @@ export function HomePage() {
       </section>
 
       {/* =================================================================== */}
-      {/* 4. Platform Six Modules — Sticky Left Heading + Hairline List       */}
+      {/* 4. Platform Six Modules: Sticky Left Heading + Hairline List        */}
       {/* =================================================================== */}
       <section className="relative bg-[#F3F1EC] border-b border-[#E6E2D8]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32">
@@ -700,7 +695,7 @@ export function HomePage() {
       </section>
 
       {/* =================================================================== */}
-      {/* 5. Who We Serve — High-Contrast Architectural Split                 */}
+      {/* 5. Who We Serve: High-Contrast Architectural Split                  */}
       {/* =================================================================== */}
       <section className="relative bg-[#FAF9F6] border-b border-[#E6E2D8]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32">
@@ -728,7 +723,7 @@ export function HomePage() {
                   </h3>
                   <p className="text-base text-slate-200 leading-relaxed max-w-[48ch]">
                     Review progress, spend-versus-budget ratios, and schedule exceptions across
-                    every development from one organization-scoped dashboard—without needing a
+                    every development from one organization-scoped dashboard, without needing a
                     separate Power BI login.
                   </p>
                 </div>
@@ -791,7 +786,7 @@ export function HomePage() {
                 </h2>
                 <p className="text-base text-[#4B5563] leading-relaxed">
                   DPAnalytics Solutions LLC guides your team through a 21-day roadmap to an
-                  Executive Proof of Concept—grounded in Arinze Charles Chidolue’s completed
+                  Executive Proof of Concept, grounded in Arinze Charles Chidolue’s completed
                   residential construction portfolio.
                 </p>
               </div>
@@ -873,7 +868,7 @@ export function HomePage() {
       {/* =================================================================== */}
       <DemoCloseBand
         heading="See PBM with your project priorities in mind."
-        body="In a live walkthrough, review the workflows that matter most to your team—from budget variance drill-downs to scheduled low-stock alerts and executive reporting."
+        body="In a live walkthrough, review the workflows that matter most to your team, from budget variance drill-downs to scheduled low-stock alerts and executive reporting."
         secondaryLink={{ label: 'Take the Product Tour', to: '/platform/tour' }}
       />
     </div>

@@ -399,7 +399,7 @@ export function ImplementationPage() {
               <p className="text-base sm:text-lg text-[#4B5563] leading-relaxed max-w-[65ch]">
                 Delivered by DPAnalytics Solutions LLC, our onboarding guides your organization from
                 discovery and data validation through six-module configuration, departmental
-                training, and an executive review of your agreed initial scope—subject to data
+                training, and an executive review of your agreed initial scope, subject to data
                 readiness and stakeholder participation. Production go-live follows executive
                 approval.
               </p>
@@ -581,7 +581,7 @@ export function ImplementationPage() {
                 </h2>
                 <p className="text-sm sm:text-base text-[#4B5563] leading-relaxed max-w-[58ch]">
                   Once leadership approves the Executive Proof of Concept, DPAnalytics Solutions
-                  LLC transitions your configured workspace into production—onboarding additional
+                  LLC transitions your configured workspace into production, onboarding additional
                   active builds, verifying role permissions, and confirming reporting cadences.
                 </p>
               </div>
@@ -611,7 +611,7 @@ export function ImplementationPage() {
                   <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-[60ch]">
                     DPAnalytics Solutions LLC structured full six-module configuration, data
                     alignment, and role-based departmental training for Periwinkle
-                    Empire—demonstrating how multi-department real estate development teams
+                    Empire, demonstrating how multi-department real estate development teams
                     standardize project tracking, expenditure visibility, inventory thresholds, and
                     executive reporting.
                   </p>

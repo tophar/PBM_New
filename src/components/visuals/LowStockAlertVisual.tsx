@@ -269,7 +269,7 @@ export function LowStockAlertVisual() {
                       <div className="flex items-baseline gap-2 min-w-0">
                         <span className="text-[#A3A3A3] w-14 shrink-0">Subject</span>
                         <span className="font-semibold text-[#1E1B39] leading-snug">
-                          PBM Low-Stock Notice — {selectedItem.sku} ({selectedItem.projectName})
+                          PBM Low-Stock Notice: {selectedItem.sku} ({selectedItem.projectName})
                         </span>
                       </div>
                       <div className="flex items-baseline gap-2 min-w-0">

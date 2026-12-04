@@ -57,7 +57,7 @@ const ARCHITECTURE_STAGES = [
     step: '04',
     title: 'In-App Portfolio BI',
     detail:
-      'Open organization-scoped analytics directly inside PBM—no separate Power BI sign-in required.',
+      'Open organization-scoped analytics directly inside PBM, with no separate Power BI sign-in required.',
   },
 ];
 
@@ -73,7 +73,7 @@ export function PlatformOverviewPage() {
             </h1>
             <p className="text-base sm:text-lg text-[#4B5563] leading-relaxed max-w-[65ch]">
               Personal Build Manager links one authoritative project record directly to tasks,
-              expenditure, inventory movements, automated updates, and embedded portfolio analytics—
+              expenditure, inventory movements, automated updates, and embedded portfolio analytics
               so site teams and leadership always work from the same numbers.
             </p>
             <div className="pt-2 flex flex-wrap items-center gap-3.5">
@@ -249,7 +249,7 @@ const TOUR_STEPS = [
     moduleName: 'Business Intelligence',
     modulePath: '/platform/business-intelligence',
     summary:
-      'Start from an organization-scoped portfolio view showing total budget, actual spend, variance drift, overdue task totals, and low-stock items across every active build—without a separate Power BI sign-in.',
+      'Start from an organization-scoped portfolio view showing total budget, actual spend, variance drift, overdue task totals, and low-stock items across every active build, without a separate Power BI sign-in.',
     transcript:
       'Step 1 Walkthrough: When leadership signs in to PBM, the embedded Business Intelligence view surfaces every active development in one consolidated table. Notice McCulloch Circle Residence showing +$84,200 spend variance and 2 overdue tasks. Clicking the project row immediately surfaces its cost, task, and material breakdown without exporting spreadsheets.',
   },
@@ -284,7 +284,7 @@ const TOUR_STEPS = [
     summary:
       'When refreshed inventory balances fall below threshold, PBM sends a scheduled email listing only the assigned items that need reordering.',
     transcript:
-      'Step 4 Walkthrough: Inventory alerts run as scheduled emails evaluated against refreshed stock records. Selecting MAT-0412 (3/4" Tongue-and-Groove Subfloor Sheathing) shows 18 sheets on hand against a 45-sheet threshold—a 27-sheet shortfall. On the scheduled 06:00 CST refresh, assigned owner Michael Okafor receives a concise email scoped only to his items.',
+      'Step 4 Walkthrough: Inventory alerts run as scheduled emails evaluated against refreshed stock records. Selecting MAT-0412 (3/4" Tongue-and-Groove Subfloor Sheathing) shows 18 sheets on hand against a 45-sheet threshold (a 27-sheet shortfall). On the scheduled 06:00 CST refresh, assigned owner Michael Okafor receives a concise email scoped only to his items.',
   },
 ];
 
