@@ -2,8 +2,12 @@ import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowRight,
+  Calendar,
+  Check,
   CheckCircle2,
+  Clock,
   ExternalLink,
+  Globe,
   LifeBuoy,
   LogIn,
   Mail,
@@ -56,8 +60,8 @@ export function CompanyPage() {
                   <p className="text-sm sm:text-base text-[#4B5563] leading-relaxed max-w-[60ch]">
                     Many construction platforms either act as document storage cabinets without
                     financial intelligence or as complex enterprise suites that take a year to
-                    deploy. PBM brings six operational modules together with embedded analytics and
-                    a structured 21-day implementation path to Executive Proof of Concept.
+                    deploy. PBM brings eight operational modules together with embedded analytics
+                    and a structured 21-day implementation path to Executive Proof of Concept.
                   </p>
                   <p className="text-sm sm:text-base text-[#4B5563] leading-relaxed max-w-[60ch]">
                     Our product direction is informed by direct residential and multi-unit
@@ -99,11 +103,11 @@ export function CompanyPage() {
                     </div>
                     <div>
                       <div className="text-2xl font-bold font-mono tabular-nums">
-                        <AnimatedStatNumber value={6} suffix=" Connected Modules" />
+                        <AnimatedStatNumber value={8} suffix=" Connected Modules" />
                       </div>
                       <div className="text-xs text-slate-200 mt-1.5 leading-relaxed">
-                        Projects, tasks, inventory, expenditure, automated reporting, and embedded
-                        BI
+                        Projects, tasks, procurement, documents, inventory, expenditure, automated
+                        reporting, and embedded BI
                       </div>
                     </div>
                   </div>
@@ -119,25 +123,123 @@ export function CompanyPage() {
   );
 }
 
+const DEMO_TIMEZONE = 'Africa/Lagos (WAT, +01:00)';
+
 const ROLE_OPTIONS = [
   'Real Estate Developer / Owner',
-  'General Contractor / Custom Builder',
-  'Project Manager / Site Superintendent',
-  'Finance / Quantity Surveying',
-  'Operations / Executive Sponsor',
-  'Other Construction Role',
+  'General Contractor',
+  'Custom Home Builder',
+  'Project Manager',
+  'Quantity Surveyor / Cost Lead',
+  'Procurement / Inventory Manager',
+  'Executive / Principal',
 ];
 
+const COUNTRY_OPTIONS = [
+  'Nigeria',
+  'United States',
+  'United Kingdom',
+  'Canada',
+  'Ghana',
+  'Kenya',
+  'South Africa',
+  'United Arab Emirates',
+  'Other',
+];
+
+const ACTIVE_PROJECTS_OPTIONS = [
+  '1-2 projects',
+  '3-5 projects',
+  '6-15 projects',
+  '16-30 projects',
+  '30+ projects',
+];
+
+const CHALLENGE_OPTIONS = [
+  'Cost Control & Budget Overruns',
+  'Inventory & Material Management',
+  'Real-Time Project Intelligence',
+  'Execution Visibility & Reporting',
+  'Profitability & Cost Visibility',
+];
+
+const CURRENT_TOOL_OPTIONS = [
+  'Excel',
+  'Notebooks',
+  'WhatsApp',
+  'Email',
+  'Paper-Based Processes',
+  'Other',
+];
+
+const INTEREST_AREA_OPTIONS = [
+  'General Overview',
+  'Cost Management',
+  'Document Management',
+  'Procurement Hub',
+  'Project Tracking',
+  'Inventory Management',
+  'Business Intelligence & Analytics',
+];
+
+const DEMO_DATE_OPTIONS = [
+  { label: 'Monday 7 December', shortDay: 'Mon', shortDate: '7 Dec' },
+  { label: 'Tuesday 8 December', shortDay: 'Tue', shortDate: '8 Dec' },
+  { label: 'Wednesday 9 December', shortDay: 'Wed', shortDate: '9 Dec' },
+  { label: 'Thursday 10 December', shortDay: 'Thu', shortDate: '10 Dec' },
+  { label: 'Friday 11 December', shortDay: 'Fri', shortDate: '11 Dec' },
+];
+
+const DEMO_TIME_SLOTS = [
+  '9:00',
+  '10:00',
+  '11:00',
+  '12:00',
+  '13:00',
+  '14:00',
+  '15:00',
+  '16:00',
+  '17:00',
+  '18:00',
+  '19:00',
+  '20:00',
+  '21:00',
+  '22:00',
+];
+
+const INITIAL_DEMO_FORM: DemoFormInput = {
+  role: '',
+  country: '',
+  activeProjects: '',
+  challenges: [],
+  currentTools: [],
+  name: '',
+  company: '',
+  email: '',
+  phone: '',
+  interestAreas: [],
+  preferredDate: DEMO_DATE_OPTIONS[0].label,
+  preferredTime: '',
+  timezone: DEMO_TIMEZONE,
+};
+
 export function BookDemoPage() {
-  const [form, setForm] = useState<DemoFormInput>({
-    name: '',
-    email: '',
-    company: '',
-    role: '',
-    priorities: '',
-  });
+  const [form, setForm] = useState<DemoFormInput>(INITIAL_DEMO_FORM);
   const [errors, setErrors] = useState<Partial<Record<keyof DemoFormInput, string>>>({});
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+
+  const toggleMultiSelect = (
+    field: 'challenges' | 'currentTools' | 'interestAreas',
+    value: string
+  ) => {
+    setForm((prev) => {
+      const current = prev[field];
+      const next = current.includes(value)
+        ? current.filter((item) => item !== value)
+        : [...current, value];
+      return { ...prev, [field]: next };
+    });
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -150,7 +252,10 @@ export function BookDemoPage() {
     setErrors({});
     const referenceCode = `PBM-${Math.floor(100000 + Math.random() * 900000)}`;
     trackEvent('demo_submit_success', '/book-demo', {
-      hasPriorities: Boolean(form.priorities.trim()),
+      hasCompany: Boolean(form.company.trim()),
+      challengeCount: form.challenges.length,
+      toolCount: form.currentTools.length,
+      interestCount: form.interestAreas.length,
     });
     setSubmittedRef(referenceCode);
   };
@@ -159,46 +264,48 @@ export function BookDemoPage() {
     <section className="bg-[#FAF9F6] min-h-[75vh]">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Left: What to expect (open editorial hierarchy) */}
-          <ElevationReveal className="lg:col-span-5 space-y-6">
-            <h1 className="text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-[#111827] leading-[1.08] text-balance">
-              See PBM in action.
-            </h1>
-            <p className="text-base text-[#4B5563] leading-relaxed">
-              Our delivery team will walk through the workflows that match your active builds,
-              discuss data readiness, and outline how the 21-day Executive Proof of Concept fits
-              your organization.
-            </p>
-
-            <div className="pt-6 border-t border-[#E6E2D8] space-y-3">
-              <h2 className="text-base font-bold text-[#0F2744]">
-                What we cover in the walkthrough
-              </h2>
-              <ul className="space-y-2.5 text-sm text-[#4B5563] leading-relaxed">
-                <li>Portfolio Business Intelligence without a separate Power BI login</li>
-                <li>Budget and BOQ variance drill-downs in Cost Control</li>
-                <li>Overdue task ownership and scheduled low-stock alert emails</li>
-                <li>Subscription packaging and 21-day onboarding scope</li>
-              </ul>
-            </div>
-
-            <div className="pt-6 border-t border-[#E6E2D8] text-sm text-[#4B5563] space-y-1">
-              <div className="font-semibold text-[#0F2744]">Prefer to email directly?</div>
-              <p>
-                Write to{' '}
-                <a
-                  href={`mailto:${SITE_SETTINGS.salesEmail}`}
-                  className="font-semibold text-[#246CC3] hover:underline"
-                >
-                  {SITE_SETTINGS.salesEmail}
-                </a>{' '}
-                and our sales team will reply within one business day.
+          {/* Left: What to expect (sticky on desktop, open editorial hierarchy) */}
+          <div className="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
+            <ElevationReveal className="space-y-6">
+              <h1 className="text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-[#111827] leading-[1.08] text-balance">
+                See PBM in action.
+              </h1>
+              <p className="text-base text-[#4B5563] leading-relaxed">
+                Our delivery team will walk through the workflows that match your active builds,
+                discuss data readiness, and outline how the 21-day Executive Proof of Concept fits
+                your organization.
               </p>
-            </div>
-          </ElevationReveal>
 
-          {/* Right: Accessible Validated Demo Form (single crisp elevated sheet) */}
-          <div className="lg:col-span-7 bg-white border border-[#E6E2D8] rounded-2xl p-7 sm:p-10 shadow-[0_20px_50px_-20px_rgba(15,39,68,0.12)]">
+              <div className="pt-6 border-t border-[#E6E2D8] space-y-3">
+                <h2 className="text-base font-bold text-[#0F2744]">
+                  What we cover in the walkthrough
+                </h2>
+                <ul className="space-y-2.5 text-sm text-[#4B5563] leading-relaxed">
+                  <li>Portfolio Business Intelligence without a separate Power BI login</li>
+                  <li>Budget and BOQ variance drill-downs in Cost Control</li>
+                  <li>Procurement approvals, document revisions, and scheduled low-stock alerts</li>
+                  <li>Subscription packaging and 21-day onboarding scope</li>
+                </ul>
+              </div>
+
+              <div className="pt-6 border-t border-[#E6E2D8] text-sm text-[#4B5563] space-y-1">
+                <div className="font-semibold text-[#0F2744]">Prefer to email directly?</div>
+                <p>
+                  Write to{' '}
+                  <a
+                    href={`mailto:${SITE_SETTINGS.salesEmail}`}
+                    className="font-semibold text-[#246CC3] hover:underline"
+                  >
+                    {SITE_SETTINGS.salesEmail}
+                  </a>{' '}
+                  and our sales team will reply within one business day.
+                </p>
+              </div>
+            </ElevationReveal>
+          </div>
+
+          {/* Right: 5-Section Accessible Validated Demo Intake & Scheduler */}
+          <div className="lg:col-span-8 bg-white border border-[#E6E2D8] rounded-2xl p-6 sm:p-10 shadow-[0_20px_50px_-20px_rgba(15,39,68,0.12)]">
             <AnimatePresence mode="wait">
               {submittedRef ? (
                 <motion.div
@@ -218,13 +325,51 @@ export function BookDemoPage() {
                     Thank you, {form.name.trim()}.
                   </h2>
                   <p className="text-base text-[#4B5563] leading-relaxed">
-                    Your walkthrough request for{' '}
-                    <strong className="text-[#111827]">{form.company.trim()}</strong> has been
-                    routed to our DPAnalytics Solutions LLC sales and implementation team. We will
-                    follow up at <strong className="text-[#111827]">{form.email.trim()}</strong>{' '}
-                    within one business day with session times tailored to your role ({form.role}).
+                    Your live walkthrough request
+                    {form.company.trim() ? (
+                      <>
+                        {' '}
+                        for <strong className="text-[#111827]">{form.company.trim()}</strong>
+                      </>
+                    ) : null}{' '}
+                    has been routed to our DPAnalytics Solutions LLC sales team at{' '}
+                    <a
+                      href={`mailto:${SITE_SETTINGS.salesEmail}`}
+                      className="font-semibold text-[#246CC3] hover:underline"
+                    >
+                      {SITE_SETTINGS.salesEmail}
+                    </a>
+                    . We will send calendar confirmation to{' '}
+                    <strong className="text-[#111827]">{form.email.trim()}</strong>.
                   </p>
-                  <div className="pt-4 border-t border-[#E6E2D8] flex flex-wrap gap-3">
+
+                  <dl className="py-5 border-y border-[#E6E2D8] grid grid-cols-1 sm:grid-cols-3 gap-5 text-sm">
+                    <div>
+                      <dt className="text-xs text-[#6B7280]">Requested Date &amp; Time</dt>
+                      <dd className="mt-1 font-semibold text-[#0F2744]">
+                        {form.preferredDate} at {form.preferredTime}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs text-[#6B7280]">Timezone</dt>
+                      <dd className="mt-1 font-semibold text-[#111827]">{form.timezone}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs text-[#6B7280]">Profile</dt>
+                      <dd className="mt-1 font-semibold text-[#111827]">
+                        {form.role} · {form.country}
+                      </dd>
+                    </div>
+                  </dl>
+
+                  {form.interestAreas.length > 0 && (
+                    <div className="text-sm text-[#4B5563]">
+                      <span className="font-semibold text-[#0F2744]">Focus areas: </span>
+                      <span>{form.interestAreas.join(', ')}</span>
+                    </div>
+                  )}
+
+                  <div className="pt-2 flex flex-wrap gap-3">
                     <Link
                       to="/platform/tour"
                       className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#246CC3] hover:bg-[#1D5AA3] rounded-md transition-colors"
@@ -236,7 +381,7 @@ export function BookDemoPage() {
                       type="button"
                       onClick={() => {
                         setSubmittedRef(null);
-                        setForm({ name: '', email: '', company: '', role: '', priorities: '' });
+                        setForm(INITIAL_DEMO_FORM);
                       }}
                       className="px-4 py-2.5 text-sm font-semibold text-[#0F2744] border border-[#DDD8CC] rounded-md hover:bg-[#F3F1EC] cursor-pointer transition-colors"
                     >
@@ -253,12 +398,8 @@ export function BookDemoPage() {
                   transition={{ duration: 0.2, ease: PBM_EASE }}
                   onSubmit={handleSubmit}
                   noValidate
-                  className="space-y-5"
+                  className="space-y-9"
                 >
-                  <h2 className="text-xl font-bold tracking-[-0.02em] text-[#0F2744]">
-                    Request your live walkthrough
-                  </h2>
-
                   <AnimatePresence>
                     {Object.keys(errors).length > 0 && (
                       <motion.div
@@ -269,172 +410,515 @@ export function BookDemoPage() {
                         transition={{ duration: 0.18, ease: PBM_EASE }}
                         className="p-4 bg-red-50 border border-red-200 rounded-lg text-sm text-red-800"
                       >
-                        Please review the highlighted required fields below before submitting.
+                        Please review the highlighted required fields below before booking your
+                        demo.
                       </motion.div>
                     )}
                   </AnimatePresence>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label
-                        htmlFor="demo-name"
-                        className="block text-sm font-semibold text-[#111827] mb-1.5"
-                      >
-                        Full name <span className="text-red-700">*</span>
-                      </label>
-                      <input
-                        id="demo-name"
-                        name="name"
-                        type="text"
-                        required
-                        aria-invalid={Boolean(errors.name)}
-                        aria-describedby={errors.name ? 'demo-name-error' : undefined}
-                        value={form.name}
-                        onChange={(e) => {
-                          setForm({ ...form, name: e.target.value });
-                          if (errors.name) setErrors({ ...errors, name: undefined });
-                        }}
-                        placeholder="Jordan Mensah"
-                        className={`w-full px-3.5 py-2.5 text-sm rounded-md border text-[#111827] ${
-                          errors.name
-                            ? 'border-red-500 bg-red-50/40'
-                            : 'border-[#DDD8CC] bg-[#FAF9F6]/60 focus:bg-white'
-                        }`}
-                      />
-                      {errors.name && (
-                        <p id="demo-name-error" className="mt-1.5 text-xs text-red-700">
-                          {errors.name}
-                        </p>
-                      )}
+                  {/* Section 1: Respondent Profile */}
+                  <div className="space-y-5">
+                    <div className="pb-3 border-b border-[#E6E2D8]">
+                      <h2 className="text-lg font-bold tracking-[-0.02em] text-[#0F2744]">
+                        1. Respondent Profile
+                      </h2>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                      <div>
+                        <label
+                          htmlFor="demo-role"
+                          className="block text-sm font-semibold text-[#111827] mb-1.5"
+                        >
+                          What best describes your role? <span className="text-red-700">*</span>
+                        </label>
+                        <select
+                          id="demo-role"
+                          name="role"
+                          required
+                          aria-invalid={Boolean(errors.role)}
+                          aria-describedby={errors.role ? 'demo-role-error' : undefined}
+                          value={form.role}
+                          onChange={(e) => {
+                            setForm({ ...form, role: e.target.value });
+                            if (errors.role) setErrors({ ...errors, role: undefined });
+                          }}
+                          className={`w-full px-3.5 py-2.5 text-sm rounded-md border text-[#111827] ${
+                            errors.role
+                              ? 'border-red-500 bg-red-50/40'
+                              : 'border-[#DDD8CC] bg-[#FAF9F6]/60 focus:bg-white'
+                          }`}
+                        >
+                          <option value="">Select an option...</option>
+                          {ROLE_OPTIONS.map((opt) => (
+                            <option key={opt} value={opt}>
+                              {opt}
+                            </option>
+                          ))}
+                        </select>
+                        {errors.role && (
+                          <p id="demo-role-error" className="mt-1.5 text-xs text-red-700">
+                            {errors.role}
+                          </p>
+                        )}
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="demo-country"
+                          className="block text-sm font-semibold text-[#111827] mb-1.5"
+                        >
+                          Country <span className="text-red-700">*</span>
+                        </label>
+                        <select
+                          id="demo-country"
+                          name="country"
+                          required
+                          aria-invalid={Boolean(errors.country)}
+                          aria-describedby={errors.country ? 'demo-country-error' : undefined}
+                          value={form.country}
+                          onChange={(e) => {
+                            setForm({ ...form, country: e.target.value });
+                            if (errors.country) setErrors({ ...errors, country: undefined });
+                          }}
+                          className={`w-full px-3.5 py-2.5 text-sm rounded-md border text-[#111827] ${
+                            errors.country
+                              ? 'border-red-500 bg-red-50/40'
+                              : 'border-[#DDD8CC] bg-[#FAF9F6]/60 focus:bg-white'
+                          }`}
+                        >
+                          <option value="">Select a country...</option>
+                          {COUNTRY_OPTIONS.map((opt) => (
+                            <option key={opt} value={opt}>
+                              {opt}
+                            </option>
+                          ))}
+                        </select>
+                        {errors.country && (
+                          <p id="demo-country-error" className="mt-1.5 text-xs text-red-700">
+                            {errors.country}
+                          </p>
+                        )}
+                      </div>
                     </div>
 
                     <div>
                       <label
-                        htmlFor="demo-email"
+                        htmlFor="demo-active-projects"
                         className="block text-sm font-semibold text-[#111827] mb-1.5"
                       >
-                        Work email <span className="text-red-700">*</span>
-                      </label>
-                      <input
-                        id="demo-email"
-                        name="email"
-                        type="email"
-                        required
-                        aria-invalid={Boolean(errors.email)}
-                        aria-describedby={errors.email ? 'demo-email-error' : undefined}
-                        value={form.email}
-                        onChange={(e) => {
-                          setForm({ ...form, email: e.target.value });
-                          if (errors.email) setErrors({ ...errors, email: undefined });
-                        }}
-                        placeholder="jordan@company.com"
-                        className={`w-full px-3.5 py-2.5 text-sm rounded-md border text-[#111827] ${
-                          errors.email
-                            ? 'border-red-500 bg-red-50/40'
-                            : 'border-[#DDD8CC] bg-[#FAF9F6]/60 focus:bg-white'
-                        }`}
-                      />
-                      {errors.email && (
-                        <p id="demo-email-error" className="mt-1.5 text-xs text-red-700">
-                          {errors.email}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label
-                        htmlFor="demo-company"
-                        className="block text-sm font-semibold text-[#111827] mb-1.5"
-                      >
-                        Company <span className="text-red-700">*</span>
-                      </label>
-                      <input
-                        id="demo-company"
-                        name="company"
-                        type="text"
-                        required
-                        aria-invalid={Boolean(errors.company)}
-                        aria-describedby={errors.company ? 'demo-company-error' : undefined}
-                        value={form.company}
-                        onChange={(e) => {
-                          setForm({ ...form, company: e.target.value });
-                          if (errors.company) setErrors({ ...errors, company: undefined });
-                        }}
-                        placeholder="Horizon Custom Homes"
-                        className={`w-full px-3.5 py-2.5 text-sm rounded-md border text-[#111827] ${
-                          errors.company
-                            ? 'border-red-500 bg-red-50/40'
-                            : 'border-[#DDD8CC] bg-[#FAF9F6]/60 focus:bg-white'
-                        }`}
-                      />
-                      {errors.company && (
-                        <p id="demo-company-error" className="mt-1.5 text-xs text-red-700">
-                          {errors.company}
-                        </p>
-                      )}
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="demo-role"
-                        className="block text-sm font-semibold text-[#111827] mb-1.5"
-                      >
-                        Role <span className="text-red-700">*</span>
+                        How many active projects is your organization currently managing?{' '}
+                        <span className="text-red-700">*</span>
                       </label>
                       <select
-                        id="demo-role"
-                        name="role"
+                        id="demo-active-projects"
+                        name="activeProjects"
                         required
-                        aria-invalid={Boolean(errors.role)}
-                        aria-describedby={errors.role ? 'demo-role-error' : undefined}
-                        value={form.role}
+                        aria-invalid={Boolean(errors.activeProjects)}
+                        aria-describedby={
+                          errors.activeProjects ? 'demo-active-projects-error' : undefined
+                        }
+                        value={form.activeProjects}
                         onChange={(e) => {
-                          setForm({ ...form, role: e.target.value });
-                          if (errors.role) setErrors({ ...errors, role: undefined });
+                          setForm({ ...form, activeProjects: e.target.value });
+                          if (errors.activeProjects) {
+                            setErrors({ ...errors, activeProjects: undefined });
+                          }
                         }}
                         className={`w-full px-3.5 py-2.5 text-sm rounded-md border text-[#111827] ${
-                          errors.role
+                          errors.activeProjects
                             ? 'border-red-500 bg-red-50/40'
                             : 'border-[#DDD8CC] bg-[#FAF9F6]/60 focus:bg-white'
                         }`}
                       >
-                        <option value="">Select your role</option>
-                        {ROLE_OPTIONS.map((opt) => (
+                        <option value="">Select an option...</option>
+                        {ACTIVE_PROJECTS_OPTIONS.map((opt) => (
                           <option key={opt} value={opt}>
                             {opt}
                           </option>
                         ))}
                       </select>
-                      {errors.role && (
-                        <p id="demo-role-error" className="mt-1.5 text-xs text-red-700">
-                          {errors.role}
+                      {errors.activeProjects && (
+                        <p id="demo-active-projects-error" className="mt-1.5 text-xs text-red-700">
+                          {errors.activeProjects}
                         </p>
                       )}
                     </div>
                   </div>
 
-                  <div>
-                    <label
-                      htmlFor="demo-priorities"
-                      className="block text-sm font-semibold text-[#111827] mb-1.5"
-                    >
-                      Project priorities{' '}
-                      <span className="text-[#6B7280] font-normal">(optional)</span>
-                    </label>
-                    <textarea
-                      id="demo-priorities"
-                      name="priorities"
-                      rows={4}
-                      value={form.priorities}
-                      onChange={(e) => setForm({ ...form, priorities: e.target.value })}
-                      placeholder="Share your active project count, budget or schedule pain points, or modules you want to inspect first."
-                      className="w-full px-3.5 py-2.5 text-sm rounded-md border border-[#DDD8CC] bg-[#FAF9F6]/60 focus:bg-white text-[#111827]"
-                    />
+                  {/* Section 2: Project Delivery Challenges */}
+                  <fieldset className="space-y-4">
+                    <legend className="w-full pb-3 border-b border-[#E6E2D8] text-lg font-bold tracking-[-0.02em] text-[#0F2744]">
+                      2. Project Delivery Challenges
+                    </legend>
+                    <p className="text-sm font-semibold text-[#111827]">
+                      Which of the following challenges affect your projects?{' '}
+                      <span className="font-normal text-[#6B7280]">(select all that apply)</span>
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {CHALLENGE_OPTIONS.map((option) => {
+                        const checked = form.challenges.includes(option);
+                        return (
+                          <label
+                            key={option}
+                            className={`flex items-center gap-3 px-3.5 py-3 rounded-lg border text-sm transition-colors cursor-pointer ${
+                              checked
+                                ? 'border-[#246CC3] bg-[#246CC3]/6 text-[#0F2744] font-medium'
+                                : 'border-[#E6E2D8] bg-[#FAF9F6]/60 text-[#4B5563] hover:border-[#0F2744]/40'
+                            }`}
+                          >
+                            <input
+                              type="checkbox"
+                              checked={checked}
+                              onChange={() => toggleMultiSelect('challenges', option)}
+                              className="sr-only"
+                            />
+                            <span
+                              aria-hidden="true"
+                              className={`w-4 h-4 rounded flex items-center justify-center shrink-0 border transition-colors ${
+                                checked
+                                  ? 'bg-[#246CC3] border-[#246CC3] text-white'
+                                  : 'bg-white border-[#DDD8CC]'
+                              }`}
+                            >
+                              {checked && <Check className="w-3 h-3" />}
+                            </span>
+                            <span>{option}</span>
+                          </label>
+                        );
+                      })}
+                    </div>
+                  </fieldset>
+
+                  {/* Section 3: Current State Assessment */}
+                  <fieldset className="space-y-4">
+                    <legend className="w-full pb-3 border-b border-[#E6E2D8] text-lg font-bold tracking-[-0.02em] text-[#0F2744]">
+                      3. Current State Assessment
+                    </legend>
+                    <p className="text-sm font-semibold text-[#111827]">
+                      How does your team currently manage projects, inventory, and project costs?{' '}
+                      <span className="font-normal text-[#6B7280]">(select all that apply)</span>
+                    </p>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                      {CURRENT_TOOL_OPTIONS.map((option) => {
+                        const checked = form.currentTools.includes(option);
+                        return (
+                          <label
+                            key={option}
+                            className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg border text-sm transition-colors cursor-pointer ${
+                              checked
+                                ? 'border-[#246CC3] bg-[#246CC3]/6 text-[#0F2744] font-medium'
+                                : 'border-[#E6E2D8] bg-[#FAF9F6]/60 text-[#4B5563] hover:border-[#0F2744]/40'
+                            }`}
+                          >
+                            <input
+                              type="checkbox"
+                              checked={checked}
+                              onChange={() => toggleMultiSelect('currentTools', option)}
+                              className="sr-only"
+                            />
+                            <span
+                              aria-hidden="true"
+                              className={`w-4 h-4 rounded flex items-center justify-center shrink-0 border transition-colors ${
+                                checked
+                                  ? 'bg-[#246CC3] border-[#246CC3] text-white'
+                                  : 'bg-white border-[#DDD8CC]'
+                              }`}
+                            >
+                              {checked && <Check className="w-3 h-3" />}
+                            </span>
+                            <span>{option}</span>
+                          </label>
+                        );
+                      })}
+                    </div>
+                  </fieldset>
+
+                  {/* Section 4: Contact Information */}
+                  <div className="space-y-5">
+                    <div className="pb-3 border-b border-[#E6E2D8]">
+                      <h2 className="text-lg font-bold tracking-[-0.02em] text-[#0F2744]">
+                        4. Contact Information
+                      </h2>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                      <div>
+                        <label
+                          htmlFor="demo-name"
+                          className="block text-sm font-semibold text-[#111827] mb-1.5"
+                        >
+                          Name <span className="text-red-700">*</span>
+                        </label>
+                        <input
+                          id="demo-name"
+                          name="name"
+                          type="text"
+                          required
+                          aria-invalid={Boolean(errors.name)}
+                          aria-describedby={errors.name ? 'demo-name-error' : undefined}
+                          value={form.name}
+                          onChange={(e) => {
+                            setForm({ ...form, name: e.target.value });
+                            if (errors.name) setErrors({ ...errors, name: undefined });
+                          }}
+                          placeholder="Jordan Mensah"
+                          className={`w-full px-3.5 py-2.5 text-sm rounded-md border text-[#111827] ${
+                            errors.name
+                              ? 'border-red-500 bg-red-50/40'
+                              : 'border-[#DDD8CC] bg-[#FAF9F6]/60 focus:bg-white'
+                          }`}
+                        />
+                        {errors.name && (
+                          <p id="demo-name-error" className="mt-1.5 text-xs text-red-700">
+                            {errors.name}
+                          </p>
+                        )}
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="demo-company"
+                          className="block text-sm font-semibold text-[#111827] mb-1.5"
+                        >
+                          Company <span className="text-[#6B7280] font-normal">(optional)</span>
+                        </label>
+                        <input
+                          id="demo-company"
+                          name="company"
+                          type="text"
+                          value={form.company}
+                          onChange={(e) => setForm({ ...form, company: e.target.value })}
+                          placeholder="Horizon Custom Homes"
+                          className="w-full px-3.5 py-2.5 text-sm rounded-md border border-[#DDD8CC] bg-[#FAF9F6]/60 focus:bg-white text-[#111827]"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                      <div>
+                        <label
+                          htmlFor="demo-email"
+                          className="block text-sm font-semibold text-[#111827] mb-1.5"
+                        >
+                          Email <span className="text-red-700">*</span>
+                        </label>
+                        <input
+                          id="demo-email"
+                          name="email"
+                          type="email"
+                          required
+                          aria-invalid={Boolean(errors.email)}
+                          aria-describedby={errors.email ? 'demo-email-error' : undefined}
+                          value={form.email}
+                          onChange={(e) => {
+                            setForm({ ...form, email: e.target.value });
+                            if (errors.email) setErrors({ ...errors, email: undefined });
+                          }}
+                          placeholder="jordan@company.com"
+                          className={`w-full px-3.5 py-2.5 text-sm rounded-md border text-[#111827] ${
+                            errors.email
+                              ? 'border-red-500 bg-red-50/40'
+                              : 'border-[#DDD8CC] bg-[#FAF9F6]/60 focus:bg-white'
+                          }`}
+                        />
+                        {errors.email && (
+                          <p id="demo-email-error" className="mt-1.5 text-xs text-red-700">
+                            {errors.email}
+                          </p>
+                        )}
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="demo-phone"
+                          className="block text-sm font-semibold text-[#111827] mb-1.5"
+                        >
+                          Phone <span className="text-red-700">*</span>
+                        </label>
+                        <input
+                          id="demo-phone"
+                          name="phone"
+                          type="tel"
+                          required
+                          aria-invalid={Boolean(errors.phone)}
+                          aria-describedby={errors.phone ? 'demo-phone-error' : undefined}
+                          value={form.phone}
+                          onChange={(e) => {
+                            setForm({ ...form, phone: e.target.value });
+                            if (errors.phone) setErrors({ ...errors, phone: undefined });
+                          }}
+                          placeholder="+234 803 555 0194"
+                          className={`w-full px-3.5 py-2.5 text-sm rounded-md border text-[#111827] ${
+                            errors.phone
+                              ? 'border-red-500 bg-red-50/40'
+                              : 'border-[#DDD8CC] bg-[#FAF9F6]/60 focus:bg-white'
+                          }`}
+                        />
+                        {errors.phone && (
+                          <p id="demo-phone-error" className="mt-1.5 text-xs text-red-700">
+                            {errors.phone}
+                          </p>
+                        )}
+                      </div>
+                    </div>
                   </div>
 
-                  <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  {/* Section 5: Demo Preferences */}
+                  <div className="space-y-6">
+                    <div className="pb-3 border-b border-[#E6E2D8]">
+                      <h2 className="text-lg font-bold tracking-[-0.02em] text-[#0F2744]">
+                        5. Demo Preferences
+                      </h2>
+                    </div>
+
+                    <fieldset className="space-y-3">
+                      <legend className="text-sm font-semibold text-[#111827]">
+                        Interest Area{' '}
+                        <span className="font-normal text-[#6B7280]">(select all that apply)</span>
+                      </legend>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        {INTEREST_AREA_OPTIONS.map((option) => {
+                          const checked = form.interestAreas.includes(option);
+                          return (
+                            <label
+                              key={option}
+                              className={`flex items-center gap-3 px-3.5 py-2.5 rounded-lg border text-sm transition-colors cursor-pointer ${
+                                checked
+                                  ? 'border-[#246CC3] bg-[#246CC3]/6 text-[#0F2744] font-medium'
+                                  : 'border-[#E6E2D8] bg-[#FAF9F6]/60 text-[#4B5563] hover:border-[#0F2744]/40'
+                              }`}
+                            >
+                              <input
+                                type="checkbox"
+                                checked={checked}
+                                onChange={() => toggleMultiSelect('interestAreas', option)}
+                                className="sr-only"
+                              />
+                              <span
+                                aria-hidden="true"
+                                className={`w-4 h-4 rounded flex items-center justify-center shrink-0 border transition-colors ${
+                                  checked
+                                    ? 'bg-[#246CC3] border-[#246CC3] text-white'
+                                    : 'bg-white border-[#DDD8CC]'
+                                }`}
+                              >
+                                {checked && <Check className="w-3 h-3" />}
+                              </span>
+                              <span>{option}</span>
+                            </label>
+                          );
+                        })}
+                      </div>
+                    </fieldset>
+
+                    {/* Date & Time Picker */}
+                    <div className="space-y-4 pt-2">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div className="flex items-center gap-2 text-sm font-semibold text-[#111827]">
+                          <Calendar className="w-4 h-4 text-[#246CC3]" aria-hidden="true" />
+                          <span>
+                            Select a Date &amp; Time <span className="text-red-700">*</span>
+                          </span>
+                        </div>
+                        <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4B5563] bg-[#F3F1EC] border border-[#E6E2D8] px-2.5 py-1 rounded-md self-start sm:self-auto">
+                          <Globe className="w-3.5 h-3.5 text-[#246CC3]" aria-hidden="true" />
+                          <span>{form.timezone}</span>
+                        </div>
+                      </div>
+
+                      {/* Date selector */}
+                      <div
+                        role="radiogroup"
+                        aria-label="Preferred demo date"
+                        className="grid grid-cols-2 sm:grid-cols-5 gap-2"
+                      >
+                        {DEMO_DATE_OPTIONS.map((dateOpt) => {
+                          const selected = form.preferredDate === dateOpt.label;
+                          return (
+                            <button
+                              key={dateOpt.label}
+                              type="button"
+                              role="radio"
+                              aria-checked={selected}
+                              onClick={() => {
+                                setForm({ ...form, preferredDate: dateOpt.label });
+                                if (errors.preferredDate) {
+                                  setErrors({ ...errors, preferredDate: undefined });
+                                }
+                              }}
+                              className={`px-3 py-2.5 rounded-lg border text-left transition-colors cursor-pointer ${
+                                selected
+                                  ? 'bg-[#0F2744] border-[#0F2744] text-white'
+                                  : 'bg-[#FAF9F6] border-[#E6E2D8] text-[#111827] hover:border-[#0F2744]/50'
+                              }`}
+                            >
+                              <div
+                                className={`text-[11px] font-medium ${
+                                  selected ? 'text-blue-200' : 'text-[#6B7280]'
+                                }`}
+                              >
+                                {dateOpt.shortDay}
+                              </div>
+                              <div className="text-xs sm:text-sm font-semibold mt-0.5">
+                                {dateOpt.shortDate}
+                              </div>
+                            </button>
+                          );
+                        })}
+                      </div>
+                      {errors.preferredDate && (
+                        <p className="text-xs text-red-700">{errors.preferredDate}</p>
+                      )}
+
+                      <div className="text-xs text-[#4B5563] flex items-center gap-1.5">
+                        <Clock className="w-3.5 h-3.5 text-[#246CC3]" aria-hidden="true" />
+                        <span>
+                          Available hourly slots for{' '}
+                          <strong className="text-[#0F2744]">{form.preferredDate}</strong>
+                        </span>
+                      </div>
+
+                      {/* Hourly time slot buttons (9:00 through 22:00) */}
+                      <div
+                        role="radiogroup"
+                        aria-label="Preferred demo time slot"
+                        className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-7 gap-2"
+                      >
+                        {DEMO_TIME_SLOTS.map((slot) => {
+                          const selected = form.preferredTime === slot;
+                          return (
+                            <button
+                              key={slot}
+                              type="button"
+                              role="radio"
+                              aria-checked={selected}
+                              onClick={() => {
+                                setForm({ ...form, preferredTime: slot });
+                                if (errors.preferredTime) {
+                                  setErrors({ ...errors, preferredTime: undefined });
+                                }
+                              }}
+                              className={`py-2 px-2.5 rounded-md border text-xs sm:text-sm font-mono tabular-nums font-medium transition-colors cursor-pointer ${
+                                selected
+                                  ? 'bg-[#246CC3] border-[#246CC3] text-white'
+                                  : 'bg-white border-[#DDD8CC] text-[#111827] hover:border-[#246CC3] hover:text-[#246CC3]'
+                              }`}
+                            >
+                              {slot}
+                            </button>
+                          );
+                        })}
+                      </div>
+                      {errors.preferredTime && (
+                        <p id="demo-time-error" className="text-xs text-red-700">
+                          {errors.preferredTime}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="pt-4 border-t border-[#E6E2D8] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <button
                       type="submit"
                       className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm sm:text-base font-semibold text-white bg-[#246CC3] hover:bg-[#1D5AA3] rounded-md transition-colors whitespace-nowrap cursor-pointer"

@@ -642,7 +642,7 @@ export function HomePage() {
       </section>
 
       {/* =================================================================== */}
-      {/* 4. Platform Six Modules: Sticky Left Heading + Hairline List        */}
+      {/* 4. Platform Eight Modules: Sticky Left Heading + Hairline List      */}
       {/* =================================================================== */}
       <section className="relative bg-[#F3F1EC] border-b border-[#E6E2D8]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32">
@@ -659,8 +659,8 @@ export function HomePage() {
                 </h2>
 
                 <p className="text-base text-[#4B5563] leading-relaxed max-w-[44ch]">
-                  Six connected modules built around a single project record so schedules,
-                  materials, expenditure, and analytics stay aligned.
+                  Eight connected modules built around a single project record so schedules,
+                  procurement, documents, materials, expenditure, and analytics stay aligned.
                 </p>
 
                 <div

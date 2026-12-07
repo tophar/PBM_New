@@ -13,7 +13,7 @@ export const SITE_SETTINGS = {
   companyName: 'DPAnalytics Solutions LLC',
   logoPath: '/assets/aistudio/PBM-Logo_5cb62b6a.png',
   loginUrl: 'https://personalbuildmanager.com/',
-  salesEmail: 'demos@personalbuildmanager.com',
+  salesEmail: 'sales@personalbuildmanager.com',
   supportEmail: 'support@personalbuildmanager.com',
   generalEmail: 'hello@dpanalyticssolutions.com',
   location: 'Houston, Texas',
@@ -70,6 +70,16 @@ export const PRIMARY_NAV: NavGroup[] = [
         label: 'Business Intelligence',
         path: '/platform/business-intelligence',
         description: 'In-app executive dashboards scoped securely to your organization.',
+      },
+      {
+        label: 'Procurement',
+        path: '/platform/procurement',
+        description: 'Material requisitions, vendor purchase orders, approvals, and delivery tracking.',
+      },
+      {
+        label: 'Document Management',
+        path: '/platform/document-management',
+        description: 'Centralized drawings, permits, specifications, and controlled revision history.',
       },
     ],
   },
@@ -135,7 +145,9 @@ export type ModuleVisualKey =
   | 'inventory-management'
   | 'cost-control'
   | 'automated-reporting'
-  | 'business-intelligence';
+  | 'business-intelligence'
+  | 'procurement'
+  | 'document-management';
 
 export interface ModuleItem {
   slug: ModuleVisualKey;
@@ -407,6 +419,90 @@ export const MODULES: ModuleItem[] = [
       'Embedded analytics access is scoped to your organization inside PBM; subscription packaging and licensing scope are confirmed during discovery.',
     relatedSlugs: ['cost-control', 'task-management-scheduling', 'automated-reporting'],
     relatedProjectSlugs: ['mcculloch-circle-custom-home'],
+  },
+  {
+    slug: 'procurement',
+    index: '07',
+    name: 'Procurement',
+    shortName: 'Requisitions & POs',
+    path: '/platform/procurement',
+    workLabel: 'Coordinate material requisitions, vendor purchase orders, and delivery approvals',
+    headline: 'Keep purchasing aligned with project budgets and site schedules.',
+    buyerProblem:
+      'Material requests sent over chat and disconnected vendor quotes lead to duplicate orders, unapproved spend commitments, and late site deliveries that stall active trades.',
+    outcome:
+      'Manage site requisitions, vendor purchase orders, approval sign-offs, and expected deliveries directly against project BOQ cost codes and inventory records.',
+    workflowTitle: 'Moving from site requisition to approved vendor purchase order',
+    workflowSteps: [
+      'Site or inventory leads raise a material requisition tied to a specific build, phase, and BOQ cost category.',
+      'Procurement and finance teams review vendor pricing, verify remaining budget headroom, and approve the purchase order.',
+      'Track PO status from issue through dispatch and site receipt so superintendents know exactly when materials arrive.',
+      'Feed received quantities straight into Inventory Management and committed spend into Cost Control.',
+    ],
+    capabilities: [
+      {
+        title: 'Structured material requisitions',
+        detail: 'Capture site purchase requests with exact quantities, required delivery dates, and linked project cost codes.',
+      },
+      {
+        title: 'Vendor purchase orders & approvals',
+        detail: 'Route purchase orders through clear management approval workflows before capital is committed to suppliers.',
+      },
+      {
+        title: 'Delivery & receipt tracking',
+        detail: 'Monitor open POs and confirm partial or full deliveries on site so crews never wait unexpectedly on materials.',
+      },
+      {
+        title: 'Connected to budgets & stock',
+        detail: 'Tie every purchase order directly to Cost Control expenditure tracking and Inventory Management stock balances.',
+      },
+    ],
+    entitlementNote:
+      'Procurement workflows, vendor lists, and approval thresholds are configured to match your internal purchasing policy during implementation.',
+    relatedSlugs: ['inventory-management', 'cost-control', 'document-management'],
+    relatedProjectSlugs: ['mcculloch-circle-custom-home', 'atlantis-tower'],
+  },
+  {
+    slug: 'document-management',
+    index: '08',
+    name: 'Document Management',
+    shortName: 'Drawings & Permits',
+    path: '/platform/document-management',
+    workLabel: 'Organize architectural drawings, permits, specs, and controlled file revisions',
+    headline: 'Keep every team working from the current approved drawings.',
+    buyerProblem:
+      'Construction drawings, permits, shop submittals, and BOQ revisions buried across email threads and messaging apps cause costly rework when crews build from outdated files.',
+    outcome:
+      'Store architectural drawings, engineering permits, specifications, and site records in one project-scoped repository with clear revision history and role-based access.',
+    workflowTitle: 'Publishing and verifying a revised drawing set across project teams',
+    workflowSteps: [
+      'Upload architectural, structural, or MEP drawing revisions into the structured project document library.',
+      'Tag files by discipline, milestone, and review status so engineers, contractors, and owners locate the latest issue immediately.',
+      'Track approval sign-offs and preserve prior versions cleanly for audit trails and compliance verification.',
+      'Give field teams and office reviewers controlled access to the exact current set without hunting through email attachments.',
+    ],
+    capabilities: [
+      {
+        title: 'Centralized project file repository',
+        detail: 'Keep drawings, permits, contracts, BOQs, and submittals organized cleanly under each active build.',
+      },
+      {
+        title: 'Revision & version control',
+        detail: 'Distinguish current approved drawings from superseded issues so site teams never build from stale plans.',
+      },
+      {
+        title: 'Discipline & status organization',
+        detail: 'Filter documents by architectural, structural, MEP, permits, or review status across concurrent projects.',
+      },
+      {
+        title: 'Organization-scoped permissions',
+        detail: 'Control who can upload, review, or approve sensitive project records across internal and site stakeholders.',
+      },
+    ],
+    entitlementNote:
+      'Document folders, naming conventions, and role permissions are tailored to your delivery workflow during onboarding.',
+    relatedSlugs: ['project-management', 'procurement', 'automated-reporting'],
+    relatedProjectSlugs: ['mcculloch-circle-custom-home', 'atlantis-tower'],
   },
 ];
 
@@ -913,12 +1009,12 @@ export const IMPLEMENTATION_ROADMAP: RoadmapStep[] = [
   {
     phase: 'Stage 02',
     days: 'Days 6–12',
-    title: 'Validation & Six-Module Configuration',
+    title: 'Validation & Eight-Module Configuration',
     summary:
-      'Validate project data structures and configure all six PBM modules, including scheduled inventory alert thresholds and embedded analytics views.',
+      'Validate project data structures and configure all eight PBM modules, including procurement, document controls, scheduled inventory alert thresholds, and embedded analytics views.',
     deliverables: [
       'Cleaned project records, phases, milestones, and cost categories',
-      'Configuration of all six connected PBM modules',
+      'Configuration of all eight connected PBM modules',
       'Organization-scoped Business Intelligence dashboard setup',
     ],
   },
@@ -1061,7 +1157,7 @@ export const WEBINARS: WebinarItem[] = [
       'DPAnalytics Solutions LLC walks through the exact data prerequisites, departmental training format, and executive review milestones required for fast adoption.',
     topics: [
       'Data readiness checklist: budgets, schedules, and inventory lists',
-      'Configuring all six PBM modules for an initial pilot scope',
+      'Configuring all eight PBM modules for an initial pilot scope',
       'Departmental training and acceptance testing lessons learned',
     ],
   },

@@ -27,16 +27,21 @@ export function WhoWeServePage() {
   const featured = PROJECT_CASE_STUDIES[0];
 
   const developerModules = MODULES.filter((m) =>
-    ['business-intelligence', 'cost-control', 'automated-reporting', 'project-management'].includes(
-      m.slug
-    )
+    [
+      'business-intelligence',
+      'cost-control',
+      'document-management',
+      'automated-reporting',
+      'project-management',
+    ].includes(m.slug)
   );
   const contractorModules = MODULES.filter((m) =>
     [
       'task-management-scheduling',
+      'procurement',
       'inventory-management',
+      'document-management',
       'cost-control',
-      'project-management',
     ].includes(m.slug)
   );
 
@@ -398,7 +403,7 @@ export function ImplementationPage() {
               </h1>
               <p className="text-base sm:text-lg text-[#4B5563] leading-relaxed max-w-[65ch]">
                 Delivered by DPAnalytics Solutions LLC, our onboarding guides your organization from
-                discovery and data validation through six-module configuration, departmental
+                discovery and data validation through eight-module configuration, departmental
                 training, and an executive review of your agreed initial scope, subject to data
                 readiness and stakeholder participation. Production go-live follows executive
                 approval.
@@ -426,7 +431,7 @@ export function ImplementationPage() {
               </div>
               <div>
                 <div className="text-3xl font-bold font-mono text-[#0F2744]">
-                  <AnimatedStatNumber value={6} />
+                  <AnimatedStatNumber value={8} />
                 </div>
                 <div className="text-xs text-[#6B7280] mt-1">Modules</div>
               </div>
@@ -609,7 +614,7 @@ export function ImplementationPage() {
                     Periwinkle Empire Implementation Engagement
                   </h2>
                   <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-[60ch]">
-                    DPAnalytics Solutions LLC structured full six-module configuration, data
+                    DPAnalytics Solutions LLC structured full eight-module configuration, data
                     alignment, and role-based departmental training for Periwinkle
                     Empire, demonstrating how multi-department real estate development teams
                     standardize project tracking, expenditure visibility, inventory thresholds, and
@@ -619,7 +624,7 @@ export function ImplementationPage() {
                 <div className="lg:col-span-5 lg:border-l lg:border-white/15 lg:pl-8 space-y-3 text-sm">
                   <div className="font-semibold text-white">Engagement focus areas</div>
                   <ul className="space-y-2.5 text-slate-200 text-sm leading-relaxed">
-                    <li>Six-module PBM configuration aligned to development workflows</li>
+                    <li>Eight-module PBM configuration aligned to development workflows</li>
                     <li>
                       Structured departmental training across project, cost, and operations roles
                     </li>

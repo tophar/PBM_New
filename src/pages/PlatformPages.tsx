@@ -43,9 +43,9 @@ const ARCHITECTURE_STAGES = [
   },
   {
     step: '02',
-    title: 'Tasks, Spend & Stock',
+    title: 'Execution, Procurement & Documents',
     detail:
-      'Field updates capture due dates, cost entries, and material allocations against active sites.',
+      'Field updates capture schedules, purchase requisitions, drawing revisions, cost entries, and material allocations against active sites.',
   },
   {
     step: '03',
@@ -73,8 +73,9 @@ export function PlatformOverviewPage() {
             </h1>
             <p className="text-base sm:text-lg text-[#4B5563] leading-relaxed max-w-[65ch]">
               Personal Build Manager links one authoritative project record directly to tasks,
-              expenditure, inventory movements, automated updates, and embedded portfolio analytics
-              so site teams and leadership always work from the same numbers.
+              procurement, project documents, expenditure, inventory movements, automated updates,
+              and embedded portfolio analytics so site teams and leadership always work from the
+              same numbers.
             </p>
             <div className="pt-2 flex flex-wrap items-center gap-3.5">
               <Link
@@ -136,19 +137,19 @@ export function PlatformOverviewPage() {
         </div>
       </section>
 
-      {/* Six Modules Directory (open hairline grid, no identical card boxes) */}
+      {/* Eight Modules Directory (open hairline grid, no identical card boxes) */}
       <section className="bg-[#FAF9F6] border-b border-[#E6E2D8]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
           <div className="max-w-2xl mb-14 space-y-2.5">
             <h2 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#111827]">
-              Six modules designed for construction control
+              Eight modules designed for construction control
             </h2>
             <p className="text-base text-[#4B5563] leading-relaxed">
               Every module shares your organization’s project definitions and user access scope.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
             {MODULES.map((mod) => (
               <div
                 key={mod.slug}

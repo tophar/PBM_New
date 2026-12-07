@@ -15,8 +15,8 @@ export const LEGACY_REDIRECTS: Record<string, string> = {
   '/how-it-works': '/platform/tour',
   '/cost-management': '/platform/cost-control',
   '/project-tracking': '/platform/project-management',
-  '/document-management': '/platform/project-management',
-  '/procurement': '/platform/inventory-management',
+  '/document-management': '/platform/document-management',
+  '/procurement': '/platform/procurement',
   '/about': '/company',
   '/vs-spreadsheets': '/resources/pbm-vs-spreadsheets',
   '/events': '/resources/webinars',
@@ -32,6 +32,8 @@ const MODULE_TITLES: Record<string, string> = {
   'cost-control': 'Project Expenditure & Cost Control',
   'automated-reporting': 'Automated Reporting',
   'business-intelligence': 'Business Intelligence',
+  'procurement': 'Procurement',
+  'document-management': 'Document Management',
 };
 
 const PROJECT_TITLES: Record<string, string> = {
@@ -71,7 +73,7 @@ export function resolveRoute(rawPath: string): RouteMeta {
       redirectedFrom,
       title: 'Platform Overview | Personal Build Manager (PBM)',
       description:
-        'One view of project execution, costs, materials, and performance across six connected construction modules.',
+        'One view of project execution, costs, procurement, documents, materials, and performance across eight connected construction modules.',
       breadcrumbs: [
         { label: 'Home', path: '/' },
         { label: 'Platform', path: '/platform' },
@@ -164,7 +166,7 @@ export function resolveRoute(rawPath: string): RouteMeta {
       redirectedFrom: canonicalPath === '/implementation/experience' ? canonicalPath : redirectedFrom,
       title: 'Implementation & 21-Day Executive Proof of Concept | PBM',
       description:
-        'Structured onboarding from discovery and data collection through six-module configuration, departmental training, and Executive Proof of Concept.',
+        'Structured onboarding from discovery and data collection through eight-module configuration, departmental training, and Executive Proof of Concept.',
       breadcrumbs: [
         { label: 'Home', path: '/' },
         { label: 'Implementation', path: '/implementation' },

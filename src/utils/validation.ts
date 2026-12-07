@@ -1,9 +1,17 @@
 export interface DemoFormInput {
-  name: string;
-  email: string;
-  company: string;
   role: string;
-  priorities: string;
+  country: string;
+  activeProjects: string;
+  challenges: string[];
+  currentTools: string[];
+  name: string;
+  company: string;
+  email: string;
+  phone: string;
+  interestAreas: string[];
+  preferredDate: string;
+  preferredTime: string;
+  timezone: string;
 }
 
 export interface ContactFormInput {
@@ -24,8 +32,20 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export function validateDemoForm(input: DemoFormInput): ValidationResult<DemoFormInput> {
   const errors: Partial<Record<keyof DemoFormInput, string>> = {};
 
+  if (!input.role.trim()) {
+    errors.role = 'Please select what best describes your role.';
+  }
+
+  if (!input.country.trim()) {
+    errors.country = 'Please select your country.';
+  }
+
+  if (!input.activeProjects.trim()) {
+    errors.activeProjects = 'Please select how many active projects your organization manages.';
+  }
+
   if (!input.name.trim() || input.name.trim().length < 2) {
-    errors.name = 'Please enter your full name.';
+    errors.name = 'Please enter your name.';
   }
 
   const trimmedEmail = input.email.trim();
@@ -35,12 +55,18 @@ export function validateDemoForm(input: DemoFormInput): ValidationResult<DemoFor
     errors.email = 'Please enter a valid work email address (for example, name@company.com).';
   }
 
-  if (!input.company.trim() || input.company.trim().length < 2) {
-    errors.company = 'Please enter your company or organization name.';
+  const trimmedPhone = input.phone.trim();
+  const phoneDigits = trimmedPhone.replace(/\D/g, '');
+  if (!trimmedPhone || phoneDigits.length < 7) {
+    errors.phone = 'Please enter a valid phone number (at least 7 digits).';
   }
 
-  if (!input.role.trim()) {
-    errors.role = 'Please select or enter your role.';
+  if (!input.preferredDate.trim()) {
+    errors.preferredDate = 'Please select a preferred demo date.';
+  }
+
+  if (!input.preferredTime.trim()) {
+    errors.preferredTime = 'Please select a preferred demo time.';
   }
 
   return {
@@ -95,10 +121,15 @@ const DISALLOWED_PII_KEYS = new Set([
   'workemail',
   'company',
   'role',
+  'country',
+  'activeprojects',
   'priorities',
   'message',
   'phone',
   'notes',
+  'preferreddate',
+  'preferredtime',
+  'timezone',
 ]);
 
 /**

@@ -458,6 +458,16 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
                       Business Intelligence
                     </Link>
                   </li>
+                  <li>
+                    <Link to="/platform/procurement" className="hover:text-white transition-colors">
+                      Procurement
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/platform/document-management" className="hover:text-white transition-colors">
+                      Document Management
+                    </Link>
+                  </li>
                 </ul>
               </div>
 
