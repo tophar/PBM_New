@@ -114,6 +114,11 @@ export const PRIMARY_NAV: NavGroup[] = [
         path: '/resources/webinars',
         description: 'Upcoming live briefings and past product walkthrough recordings.',
       },
+      {
+        label: 'AI Chat Assistant',
+        path: '/ai-chat-assistant',
+        description: 'Ask instant questions about PBM workflows, modules, or onboarding.',
+      },
     ],
   },
   {

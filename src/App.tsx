@@ -1,5 +1,6 @@
 import { RouterProvider, useRouter } from './components/RouterContext';
 import { SiteLayout } from './components/SiteLayout';
+import { VisitorTracker } from './components/VisitorTracker';
 import { HomePage } from './pages/HomePage';
 import {
   ModuleDetailPage,
@@ -59,6 +60,7 @@ function PageSwitch() {
 export default function App() {
   return (
     <RouterProvider>
+      <VisitorTracker />
       <SiteLayout>
         <PageSwitch />
       </SiteLayout>

@@ -10,6 +10,7 @@ import {
 import { PRIMARY_NAV, SITE_SETTINGS } from '../data/pbmContent';
 import { Link, useRouter } from './RouterContext';
 import { trackEvent } from '../utils/validation';
+import { openSupportWidget } from '../utils/chatWidget';
 import { BlueprintScrollRail, PBM_EASE } from './ScrollAnimations';
 
 export function SiteLayout({ children }: { children: React.ReactNode }) {
@@ -194,24 +195,47 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
                                     : 'flex flex-col gap-1'
                                 }
                               >
-                                {group.children.map((child) => (
-                                  <Link
-                                    key={child.path}
-                                    to={child.path}
-                                    className={`block p-2.5 rounded-lg transition-colors ${
-                                      path === child.path
-                                        ? 'bg-[#F3F1EC] text-[#0F2744]'
-                                        : 'hover:bg-[#FAF9F6] text-[#111827]'
-                                    }`}
-                                  >
-                                    <div className="text-sm font-semibold text-[#0F2744]">
-                                      {child.label}
-                                    </div>
-                                    <div className="text-xs text-[#4B5563] mt-0.5 leading-snug">
-                                      {child.description}
-                                    </div>
-                                  </Link>
-                                ))}
+                                {group.children.map((child) => {
+                                  if (child.path === '/ai-chat-assistant') {
+                                    return (
+                                      <button
+                                        key={child.path}
+                                        type="button"
+                                        onClick={() => {
+                                          setOpenMenu(null);
+                                          openSupportWidget();
+                                        }}
+                                        className="w-full text-left block p-2.5 rounded-lg transition-colors hover:bg-[#FAF9F6] text-[#111827] cursor-pointer"
+                                      >
+                                        <div className="text-sm font-semibold text-[#0F2744]">
+                                          {child.label}
+                                        </div>
+                                        <div className="text-xs text-[#4B5563] mt-0.5 leading-snug">
+                                          {child.description}
+                                        </div>
+                                      </button>
+                                    );
+                                  }
+
+                                  return (
+                                    <Link
+                                      key={child.path}
+                                      to={child.path}
+                                      className={`block p-2.5 rounded-lg transition-colors ${
+                                        path === child.path
+                                          ? 'bg-[#F3F1EC] text-[#0F2744]'
+                                          : 'hover:bg-[#FAF9F6] text-[#111827]'
+                                      }`}
+                                    >
+                                      <div className="text-sm font-semibold text-[#0F2744]">
+                                        {child.label}
+                                      </div>
+                                      <div className="text-xs text-[#4B5563] mt-0.5 leading-snug">
+                                        {child.description}
+                                      </div>
+                                    </Link>
+                                  );
+                                })}
                               </div>
                             </div>
                           </motion.div>
@@ -301,19 +325,37 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
                         </div>
                         {hasChildren && expanded && group.children && (
                           <div className="pl-3 pb-2 space-y-1">
-                            {group.children.map((child) => (
-                              <Link
-                                key={child.path}
-                                to={child.path}
-                                className={`block py-2 text-sm ${
-                                  path === child.path
-                                    ? 'text-[#246CC3] font-semibold'
-                                    : 'text-[#4B5563] hover:text-[#0F2744]'
-                                }`}
-                              >
-                                {child.label}
-                              </Link>
-                            ))}
+                            {group.children.map((child) => {
+                              if (child.path === '/ai-chat-assistant') {
+                                return (
+                                  <button
+                                    key={child.path}
+                                    type="button"
+                                    onClick={() => {
+                                      setMobileOpen(false);
+                                      openSupportWidget();
+                                    }}
+                                    className="w-full text-left block py-2 text-sm text-[#4B5563] hover:text-[#0F2744] cursor-pointer"
+                                  >
+                                    {child.label}
+                                  </button>
+                                );
+                              }
+
+                              return (
+                                <Link
+                                  key={child.path}
+                                  to={child.path}
+                                  className={`block py-2 text-sm ${
+                                    path === child.path
+                                      ? 'text-[#246CC3] font-semibold'
+                                      : 'text-[#4B5563] hover:text-[#0F2744]'
+                                  }`}
+                                >
+                                  {child.label}
+                                </Link>
+                              );
+                            })}
                           </div>
                         )}
                       </div>

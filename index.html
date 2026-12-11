@@ -26,5 +26,23 @@
   <body class="bg-[#FAF9F6] text-[#111827] antialiased selection:bg-[#246CC3]/15 selection:text-[#0F2744]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      (function () {
+        var host = window.location.hostname;
+        var isLocal = host === 'localhost' || host === '127.0.0.1';
+        var base = isLocal
+          ? 'https://devapicrm.dpanalyticsolution.com'
+          : 'https://apicrm.dpanalyticsolution.com';
+        var s = document.createElement('script');
+        s.src = base + '/widget/chat-widget.js';
+        s.async = true;
+        s.defer = true;
+        s.setAttribute('data-key', 'pk_live_4c5948358418147eb5480b22030a2bf8');
+        s.setAttribute('data-name', 'PBM Visitors');
+        s.setAttribute('data-email', 'demo@example.com');
+        s.setAttribute('data-position', 'right');
+        document.body.appendChild(s);
+      })();
+    </script>
   </body>
 </html>

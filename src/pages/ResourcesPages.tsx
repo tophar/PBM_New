@@ -1,19 +1,28 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowRight,
   Calendar,
   CheckCircle2,
+  ExternalLink,
+  Loader2,
   PlayCircle,
 } from 'lucide-react';
 import { Link } from '../components/RouterContext';
 import { DemoCloseBand } from '../components/SharedSections';
+import { FormCaptcha, isCaptchaEnabled } from '../components/FormCaptcha';
 import {
   ElevationReveal,
   PBM_EASE,
   PBM_SPRING,
 } from '../components/ScrollAnimations';
-import { SPREADSHEET_COMPARISON, WEBINARS } from '../data/pbmContent';
+import { SPREADSHEET_COMPARISON, WEBINARS, type WebinarItem } from '../data/pbmContent';
+import {
+  ApiError,
+  fetchPublicEvents,
+  registerForEvent,
+  type PublicEvent,
+} from '../services/apiService';
 
 type ComparisonCategory = 'all' | 'oversight' | 'execution';
 
@@ -380,24 +389,209 @@ export function ComparisonPage() {
   );
 }
 
+interface UnifiedWebinarEvent extends WebinarItem {
+  isLiveApi: boolean;
+  meetingUrl?: string;
+  replayUrl?: string;
+}
+
+const REFERRAL_OPTIONS = [
+  'LinkedIn',
+  'Email Newsletter',
+  'Colleague Referral',
+  'PBM Website',
+  'Social Media',
+  'Other',
+];
+
+function formatLiveEventDate(rawDate?: string): string {
+  if (!rawDate) return 'Scheduled session';
+  const parsed = new Date(rawDate);
+  if (Number.isNaN(parsed.getTime())) return rawDate;
+  return new Intl.DateTimeFormat('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  }).format(parsed);
+}
+
+function mapPublicEventToUnified(ev: PublicEvent): UnifiedWebinarEvent {
+  const isPast = ev.status.toUpperCase() === 'PAST';
+  const state: 'Upcoming' | 'On-Demand Replay' = isPast ? 'On-Demand Replay' : 'Upcoming';
+  const timeText = [ev.startTime, ev.timezone].filter(Boolean).join(' ') || 'Live online session';
+
+  return {
+    id: ev.id,
+    title: ev.title,
+    state,
+    date: formatLiveEventDate(ev.startDate),
+    timeAndZone: timeText,
+    duration: ev.location || 'Online Session',
+    audience: ev.speaker
+      ? `Hosted by ${ev.speaker}`
+      : ev.category || 'Developers, Contractors & Project Teams',
+    summary:
+      ev.summary ||
+      ev.description ||
+      'Live product briefing and construction workflow Q&A with the Personal Build Manager team.',
+    topics: [],
+    isLiveApi: true,
+    meetingUrl: ev.meetingUrl,
+    replayUrl: ev.replayUrl,
+  };
+}
+
+interface EventRegFormState {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phoneNumber: string;
+  company: string;
+  role: string;
+  referralSource: string;
+  question: string;
+}
+
+const EMPTY_EVENT_REG: EventRegFormState = {
+  firstName: '',
+  lastName: '',
+  email: '',
+  phoneNumber: '',
+  company: '',
+  role: '',
+  referralSource: '',
+  question: '',
+};
+
 export function WebinarsPage() {
   const [filter, setFilter] = useState<'all' | 'Upcoming' | 'On-Demand Replay'>('all');
+  const [events, setEvents] = useState<UnifiedWebinarEvent[]>(() =>
+    WEBINARS.map((w) => ({ ...w, isLiveApi: false }))
+  );
+  const [isLoadingEvents, setIsLoadingEvents] = useState(true);
+
   const [selectedWebinarId, setSelectedWebinarId] = useState<string | null>(null);
-  const [registeredIds, setRegisteredIds] = useState<string[]>([]);
-  const [regEmail, setRegEmail] = useState('');
+  const [registeredMap, setRegisteredMap] = useState<
+    Record<string, { message: string; meetingUrl?: string }>
+  >({});
+  const [regForm, setRegForm] = useState<EventRegFormState>(EMPTY_EVENT_REG);
   const [regError, setRegError] = useState('');
+  const [isRegistering, setIsRegistering] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [captchaResetKey, setCaptchaResetKey] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    fetchPublicEvents()
+      .then((liveEvents) => {
+        if (!active) return;
+        if (liveEvents.length > 0) {
+          const mappedLive = liveEvents.map(mapPublicEventToUnified);
+          const staticFallback = WEBINARS.map((w) => ({ ...w, isLiveApi: false }));
+          setEvents([...mappedLive, ...staticFallback]);
+        }
+      })
+      .catch(() => {
+        // Keep static WEBINARS fallback seamlessly
+      })
+      .finally(() => {
+        if (active) setIsLoadingEvents(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const visibleWebinars =
-    filter === 'all' ? WEBINARS : WEBINARS.filter((w) => w.state === filter);
+    filter === 'all' ? events : events.filter((w) => w.state === filter);
 
-  const handleRegisterSubmit = (webinarId: string) => {
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(regEmail.trim())) {
+  const handleRegisterSubmit = async (webinar: UnifiedWebinarEvent) => {
+    setRegError('');
+
+    if (!regForm.firstName.trim() || !regForm.lastName.trim()) {
+      setRegError('Please enter both your first name and last name.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(regForm.email.trim())) {
       setRegError('Please enter a valid work email address to continue.');
       return;
     }
-    setRegError('');
-    setRegisteredIds((prev) => (prev.includes(webinarId) ? prev : [...prev, webinarId]));
-    setRegEmail('');
+    const phoneDigits = regForm.phoneNumber.replace(/\D/g, '');
+    if (phoneDigits.length < 7) {
+      setRegError('Please enter a valid phone number (at least 7 digits).');
+      return;
+    }
+    if (isCaptchaEnabled && !captchaToken) {
+      setRegError('Please complete the reCAPTCHA verification to continue.');
+      return;
+    }
+
+    const questionParts: string[] = [];
+    if (regForm.referralSource.trim()) {
+      questionParts.push(`Referral Source: ${regForm.referralSource.trim()}`);
+    }
+    if (regForm.question.trim()) {
+      questionParts.push(`Question: ${regForm.question.trim()}`);
+    }
+    const combinedQuestion = questionParts.join('\n') || undefined;
+
+    if (!webinar.isLiveApi) {
+      setRegisteredMap((prev) => ({
+        ...prev,
+        [webinar.id]: {
+          message:
+            webinar.state === 'Upcoming'
+              ? 'Seat reserved. Calendar invite and join instructions have been queued for your inbox.'
+              : 'Replay access unlocked. A direct streaming link and slide summary have been queued for your inbox.',
+          meetingUrl: webinar.replayUrl || webinar.meetingUrl,
+        },
+      }));
+      setRegForm(EMPTY_EVENT_REG);
+      setSelectedWebinarId(null);
+      return;
+    }
+
+    setIsRegistering(true);
+    try {
+      const res = await registerForEvent(webinar.id, {
+        firstName: regForm.firstName.trim(),
+        lastName: regForm.lastName.trim(),
+        email: regForm.email.trim(),
+        phoneNumber: regForm.phoneNumber.trim(),
+        company: regForm.company.trim() || undefined,
+        role: regForm.role.trim() || undefined,
+        question: combinedQuestion,
+        recaptchaToken: captchaToken ?? undefined,
+      });
+
+      setRegisteredMap((prev) => ({
+        ...prev,
+        [webinar.id]: {
+          message:
+            res.message ||
+            (webinar.state === 'Upcoming'
+              ? 'Seat confirmed. Calendar invite and join details have been sent to your email.'
+              : 'Replay access unlocked. Check your inbox for the recording link.'),
+          meetingUrl: res.meetingUrl || webinar.replayUrl || webinar.meetingUrl,
+        },
+      }));
+      setRegForm(EMPTY_EVENT_REG);
+      setSelectedWebinarId(null);
+    } catch (err) {
+      setCaptchaResetKey((prev) => prev + 1);
+      if (err instanceof ApiError && err.statusCode === 409) {
+        setRegError(err.message || 'This email address is already registered for this event.');
+      } else {
+        setRegError(
+          err instanceof Error
+            ? err.message
+            : 'Unable to complete registration right now. Please try again.'
+        );
+      }
+    } finally {
+      setIsRegistering(false);
+    }
   };
 
   return (
@@ -414,46 +608,54 @@ export function WebinarsPage() {
               </p>
             </ElevationReveal>
 
-            <div
-              role="group"
-              aria-label="Filter webinars by schedule state"
-              className="inline-flex items-center p-1 bg-[#F3F1EC] border border-[#E6E2D8] rounded-lg gap-1 self-start"
-            >
-              {(
-                [
-                  ['all', 'All Events'],
-                  ['Upcoming', 'Upcoming'],
-                  ['On-Demand Replay', 'On-Demand Replays'],
-                ] as const
-              ).map(([value, label]) => {
-                const active = filter === value;
-                return (
-                  <button
-                    key={value}
-                    type="button"
-                    onClick={() => setFilter(value)}
-                    className={`relative px-3.5 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap cursor-pointer ${
-                      active ? 'text-[#0F2744]' : 'text-[#4B5563] hover:text-[#111827]'
-                    }`}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId="webinar-filter-pill"
-                        transition={PBM_SPRING}
-                        className="absolute inset-0 bg-white rounded-md shadow-xs"
-                      />
-                    )}
-                    <span className="relative z-10">{label}</span>
-                  </button>
-                );
-              })}
+            <div className="flex flex-wrap items-center gap-3 self-start">
+              {isLoadingEvents && (
+                <span className="inline-flex items-center gap-1.5 text-xs text-[#6B7280]">
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+                  <span>Checking live schedule</span>
+                </span>
+              )}
+              <div
+                role="group"
+                aria-label="Filter webinars by schedule state"
+                className="inline-flex items-center p-1 bg-[#F3F1EC] border border-[#E6E2D8] rounded-lg gap-1"
+              >
+                {(
+                  [
+                    ['all', 'All Events'],
+                    ['Upcoming', 'Upcoming'],
+                    ['On-Demand Replay', 'On-Demand Replays'],
+                  ] as const
+                ).map(([value, label]) => {
+                  const active = filter === value;
+                  return (
+                    <button
+                      key={value}
+                      type="button"
+                      onClick={() => setFilter(value)}
+                      className={`relative px-3.5 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                        active ? 'text-[#0F2744]' : 'text-[#4B5563] hover:text-[#111827]'
+                      }`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="webinar-filter-pill"
+                          transition={PBM_SPRING}
+                          className="absolute inset-0 bg-white rounded-md shadow-xs"
+                        />
+                      )}
+                      <span className="relative z-10">{label}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-12">
             {visibleWebinars.map((webinar) => {
               const isExpanded = selectedWebinarId === webinar.id;
-              const isConfirmed = registeredIds.includes(webinar.id);
+              const confirmedInfo = registeredMap[webinar.id];
 
               return (
                 <article
@@ -492,30 +694,42 @@ export function WebinarsPage() {
                     </p>
                     <p className="text-sm text-[#4B5563] leading-relaxed">{webinar.summary}</p>
 
-                    <ul className="pt-2 space-y-1.5 text-xs text-[#4B5563]">
-                      {webinar.topics.map((topic) => (
-                        <li key={topic}>· {topic}</li>
-                      ))}
-                    </ul>
+                    {webinar.topics.length > 0 && (
+                      <ul className="pt-2 space-y-1.5 text-xs text-[#4B5563]">
+                        {webinar.topics.map((topic) => (
+                          <li key={topic}>· {topic}</li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
 
                   <div className="pt-4 border-t border-[#E6E2D8]">
                     <AnimatePresence mode="wait">
-                      {isConfirmed ? (
+                      {confirmedInfo ? (
                         <motion.div
                           key="confirmed"
+                          role="status"
                           initial={{ opacity: 0, y: 6 }}
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -6 }}
                           transition={{ duration: 0.22, ease: PBM_EASE }}
-                          className="flex items-start gap-2.5 text-sm text-emerald-900 bg-emerald-50/80 border border-emerald-200 rounded-lg p-3.5"
+                          className="space-y-2.5 text-sm text-emerald-900 bg-emerald-50/80 border border-emerald-200 rounded-lg p-4"
                         >
-                          <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-                          <span>
-                            {webinar.state === 'Upcoming'
-                              ? 'Seat reserved. Calendar invite and join instructions have been queued for your inbox.'
-                              : 'Replay access unlocked. A direct streaming link and slide summary have been queued for your inbox.'}
-                          </span>
+                          <div className="flex items-start gap-2.5">
+                            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                            <span>{confirmedInfo.message}</span>
+                          </div>
+                          {confirmedInfo.meetingUrl && (
+                            <a
+                              href={confirmedInfo.meetingUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F2744] hover:text-[#246CC3] pl-6"
+                            >
+                              <span>Open Session Link</span>
+                              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                            </a>
+                          )}
                         </motion.div>
                       ) : isExpanded ? (
                         <motion.div
@@ -524,36 +738,214 @@ export function WebinarsPage() {
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -6 }}
                           transition={{ duration: 0.22, ease: PBM_EASE }}
-                          className="space-y-3 bg-white border border-[#E6E2D8] rounded-xl p-4 shadow-[0_12px_30px_-15px_rgba(15,39,68,0.10)]"
+                          className="space-y-3.5 bg-white border border-[#E6E2D8] rounded-xl p-5 shadow-[0_12px_30px_-15px_rgba(15,39,68,0.10)]"
                         >
-                          <label
-                            htmlFor={`email-${webinar.id}`}
-                            className="block text-xs font-semibold text-[#0F2744]"
-                          >
-                            Work email for{' '}
-                            {webinar.state === 'Upcoming' ? 'session invite' : 'replay access'}
-                          </label>
-                          <div className="flex flex-col sm:flex-row gap-2">
-                            <input
-                              id={`email-${webinar.id}`}
-                              type="email"
-                              value={regEmail}
-                              onChange={(e) => {
-                                setRegEmail(e.target.value);
-                                setRegError('');
-                              }}
-                              placeholder="name@company.com"
-                              className="flex-1 px-3 py-2 text-sm bg-[#FAF9F6] border border-[#DDD8CC] rounded-md text-[#111827]"
-                            />
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="text-xs font-semibold text-[#0F2744]">
+                              {webinar.state === 'Upcoming'
+                                ? 'Register for this live session'
+                                : 'Unlock on-demand replay'}
+                            </div>
                             <button
                               type="button"
-                              onClick={() => handleRegisterSubmit(webinar.id)}
-                              className="px-4 py-2 text-sm font-semibold text-white bg-[#246CC3] hover:bg-[#1D5AA3] rounded-md whitespace-nowrap cursor-pointer"
+                              onClick={() => {
+                                setSelectedWebinarId(null);
+                                setRegError('');
+                              }}
+                              className="text-xs text-[#6B7280] hover:text-[#111827] cursor-pointer"
                             >
-                              {webinar.state === 'Upcoming' ? 'Confirm Seat' : 'Unlock Replay'}
+                              Cancel
                             </button>
                           </div>
-                          {regError && <p className="text-xs text-red-700">{regError}</p>}
+
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div>
+                              <label
+                                htmlFor={`first-${webinar.id}`}
+                                className="block text-xs font-medium text-[#111827] mb-1"
+                              >
+                                First name <span className="text-red-700">*</span>
+                              </label>
+                              <input
+                                id={`first-${webinar.id}`}
+                                type="text"
+                                value={regForm.firstName}
+                                onChange={(e) => {
+                                  setRegForm({ ...regForm, firstName: e.target.value });
+                                  setRegError('');
+                                }}
+                                placeholder="Jordan"
+                                className="w-full px-3 py-2 text-sm bg-[#FAF9F6] border border-[#DDD8CC] rounded-md text-[#111827]"
+                              />
+                            </div>
+                            <div>
+                              <label
+                                htmlFor={`last-${webinar.id}`}
+                                className="block text-xs font-medium text-[#111827] mb-1"
+                              >
+                                Last name <span className="text-red-700">*</span>
+                              </label>
+                              <input
+                                id={`last-${webinar.id}`}
+                                type="text"
+                                value={regForm.lastName}
+                                onChange={(e) => {
+                                  setRegForm({ ...regForm, lastName: e.target.value });
+                                  setRegError('');
+                                }}
+                                placeholder="Mensah"
+                                className="w-full px-3 py-2 text-sm bg-[#FAF9F6] border border-[#DDD8CC] rounded-md text-[#111827]"
+                              />
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div>
+                              <label
+                                htmlFor={`email-${webinar.id}`}
+                                className="block text-xs font-medium text-[#111827] mb-1"
+                              >
+                                Work email <span className="text-red-700">*</span>
+                              </label>
+                              <input
+                                id={`email-${webinar.id}`}
+                                type="email"
+                                value={regForm.email}
+                                onChange={(e) => {
+                                  setRegForm({ ...regForm, email: e.target.value });
+                                  setRegError('');
+                                }}
+                                placeholder="name@company.com"
+                                className="w-full px-3 py-2 text-sm bg-[#FAF9F6] border border-[#DDD8CC] rounded-md text-[#111827]"
+                              />
+                            </div>
+                            <div>
+                              <label
+                                htmlFor={`phone-${webinar.id}`}
+                                className="block text-xs font-medium text-[#111827] mb-1"
+                              >
+                                Phone number <span className="text-red-700">*</span>
+                              </label>
+                              <input
+                                id={`phone-${webinar.id}`}
+                                type="tel"
+                                value={regForm.phoneNumber}
+                                onChange={(e) => {
+                                  setRegForm({ ...regForm, phoneNumber: e.target.value });
+                                  setRegError('');
+                                }}
+                                placeholder="+234 803 555 0194"
+                                className="w-full px-3 py-2 text-sm bg-[#FAF9F6] border border-[#DDD8CC] rounded-md text-[#111827]"
+                              />
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div>
+                              <label
+                                htmlFor={`company-${webinar.id}`}
+                                className="block text-xs font-medium text-[#111827] mb-1"
+                              >
+                                Company <span className="text-[#6B7280] font-normal">(optional)</span>
+                              </label>
+                              <input
+                                id={`company-${webinar.id}`}
+                                type="text"
+                                value={regForm.company}
+                                onChange={(e) =>
+                                  setRegForm({ ...regForm, company: e.target.value })
+                                }
+                                placeholder="Company name"
+                                className="w-full px-3 py-2 text-sm bg-[#FAF9F6] border border-[#DDD8CC] rounded-md text-[#111827]"
+                              />
+                            </div>
+                            <div>
+                              <label
+                                htmlFor={`role-${webinar.id}`}
+                                className="block text-xs font-medium text-[#111827] mb-1"
+                              >
+                                Role <span className="text-[#6B7280] font-normal">(optional)</span>
+                              </label>
+                              <input
+                                id={`role-${webinar.id}`}
+                                type="text"
+                                value={regForm.role}
+                                onChange={(e) => setRegForm({ ...regForm, role: e.target.value })}
+                                placeholder="Project Manager"
+                                className="w-full px-3 py-2 text-sm bg-[#FAF9F6] border border-[#DDD8CC] rounded-md text-[#111827]"
+                              />
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div>
+                              <label
+                                htmlFor={`referral-${webinar.id}`}
+                                className="block text-xs font-medium text-[#111827] mb-1"
+                              >
+                                How did you hear about us?
+                              </label>
+                              <select
+                                id={`referral-${webinar.id}`}
+                                value={regForm.referralSource}
+                                onChange={(e) =>
+                                  setRegForm({ ...regForm, referralSource: e.target.value })
+                                }
+                                className="w-full px-3 py-2 text-sm bg-[#FAF9F6] border border-[#DDD8CC] rounded-md text-[#111827]"
+                              >
+                                <option value="">Select source...</option>
+                                {REFERRAL_OPTIONS.map((opt) => (
+                                  <option key={opt} value={opt}>
+                                    {opt}
+                                  </option>
+                                ))}
+                              </select>
+                            </div>
+                            <div>
+                              <label
+                                htmlFor={`question-${webinar.id}`}
+                                className="block text-xs font-medium text-[#111827] mb-1"
+                              >
+                                Question for speaker
+                              </label>
+                              <input
+                                id={`question-${webinar.id}`}
+                                type="text"
+                                value={regForm.question}
+                                onChange={(e) =>
+                                  setRegForm({ ...regForm, question: e.target.value })
+                                }
+                                placeholder="Optional topic or question"
+                                className="w-full px-3 py-2 text-sm bg-[#FAF9F6] border border-[#DDD8CC] rounded-md text-[#111827]"
+                              />
+                            </div>
+                          </div>
+
+                          <FormCaptcha onChange={setCaptchaToken} resetKey={captchaResetKey} />
+
+                          {regError && (
+                            <p role="alert" className="text-xs text-red-700">
+                              {regError}
+                            </p>
+                          )}
+
+                          <button
+                            type="button"
+                            disabled={isRegistering}
+                            onClick={() => void handleRegisterSubmit(webinar)}
+                            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#246CC3] hover:bg-[#1D5AA3] disabled:opacity-60 rounded-md whitespace-nowrap cursor-pointer disabled:cursor-not-allowed"
+                          >
+                            {isRegistering ? (
+                              <>
+                                <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                                <span>Submitting...</span>
+                              </>
+                            ) : webinar.state === 'Upcoming' ? (
+                              <span>Confirm Seat</span>
+                            ) : (
+                              <span>Unlock Replay</span>
+                            )}
+                          </button>
                         </motion.div>
                       ) : (
                         <motion.div
@@ -568,6 +960,7 @@ export function WebinarsPage() {
                             onClick={() => {
                               setSelectedWebinarId(webinar.id);
                               setRegError('');
+                              setRegForm(EMPTY_EVENT_REG);
                             }}
                             className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#0F2744] hover:bg-[#153D6F] rounded-md transition-colors cursor-pointer"
                           >
